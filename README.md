@@ -1,60 +1,157 @@
-# FORN | فُرن
+# Parmejano Restaurant | بارميجانو ريستورانت
 
-A bilingual concept for a fictional pizzeria in Damanhour. Stage 3 includes a persistent cart, editable review, local quote validation and a simulated receipt. No real orders, payments, personal details or external handoffs are accepted.
+Full-stack bilingual (**Arabic RTL / English LTR**) web platform for **Parmejano**, an authentic Neapolitan wood-fired pizzeria in **Kafr Abdo, Alexandria, Egypt** (*True Neapolitan Mastery*).
 
-## Local preview in PowerShell
+Built with **Next.js 16 (App Router + Turbopack)**, **React 19**, **TypeScript**, **Motion**, **Three.js**, and **Supabase** (PostgreSQL + Auth + SSR Cookies + Row Level Security + Realtime).
 
-Tested with Node 26.13.1 and npm 11.20.0. From E:\FORN on a clean checkout run
+---
 
-```powershell
-npm ci
-npm run dev -- -H 127.0.0.1 -p 3000
-```
+## Live Features
 
-Open http://127.0.0.1:3000/ar or /en. The root redirects to /ar. No account, environment file or database is required. For a production preview use
+### Customer Experience
+- **Bilingual Storefront (`/ar` & `/en`)**: Full RTL/LTR layout mirroring, Arabic (`El Messiri` + `Cairo`) & English (`Caveat` + `Outfit`) typography, Light & Dark theme toggle, and auto-hiding header.
+- **Interactive Menu (`/menu`)**: 60+ Parmejano items loaded live from Supabase with category tabs (`Pizza`, `Appetizers`, `Hot Drinks`, `Cold Drinks`, `Sweet Pizza`), live bilingual search, `Large cards` / `Compact grid` modes, sold-out awareness, and **Shared-Element flying image transitions** into product details.
+- **Build Your Own Pizza (`/build`)**: Visual 2D canvas configurator **plus an interactive 3D 360° preview (`Three.js`)** where chosen toppings drop onto the pizza with gravity & bounce physics.
+- **3D & Motion Highlights**:
+  - **Wood-Fired Oven 3D (`Three.js`)**: Interactive dome oven with flickering fire lighting, rising embers, and drag rotation.
+  - **Scroll-Driven Cheese Pull (`CheesePull`)**: Mozzarella strand stretching and slice lift synchronized with scroll progress & velocity + live Stretch % meter.
+  - **Interactive 3D Box Unbox (`BoxUnbox`)**: Drag-to-rotate pizza box that hinges open on scroll with steam effects and clickable thermal hotspots.
+  - **Animated Kafr Abdo SVG Route Map**: Parmejano delivery scooter riding along the drawn route from the Kafr Abdo branch to the customer's door as you scroll.
+  - **Real Venue Media**: 12 real Parmejano videos (`VideoReel` with hover/scroll autoplay + fullscreen modal) and 24 real photos (`VenueGallery` with tabs & lightbox).
+  - **Slice Wheel Roulette & Party Calculator**: Interactive drag wheel and group pizza/drinks calculator.
+- **Ordering, Cart & Live Tracking (`/checkout`, `/order/[token]`)**: Persistent cart, simulated payment options (`Cash`, `Card on delivery`, `InstaPay`, pending online gateway), Supabase order persistence, live order-status stepper polling, and post-order **Star Ratings & Reviews** once completed.
+- **Customer Account (`/account`)**: Order history, saved addresses, and a **3D Holographic Loyalty Card** tracking oven stamp progress across orders.
+- **Brand Pages**: `/about`, `/contact`, `/reservations` (saved directly to Supabase), `/faq`, **«What Guests Say / قالوا عن بارميجانو»** reviews section, animated **Social Media Hub**, and **Move to Top** scroll-progress footer button.
 
-```powershell
-npm run build
-npm run start -- -H 127.0.0.1 -p 3210
-```
+### Operations & Admin Portals (Private / `noindex`)
+- **Staff Portal (`/staff/login` → `/staff`)**: Role-based access (`owner`, `manager`, `kitchen`, `admin`) powered by `@supabase/ssr` + RLS:
+  - Live **Orders** queue with **Supabase Realtime** updates and workflow transitions (`new → accepted → preparing → ready → out_for_delivery → completed`).
+  - Live **Table Reservations** management (`confirm` / `cancel`).
+  - **Menu Availability & Pricing** toggles (price edits restricted to `owner`/`manager`/`admin`).
+  - **Best Sellers (`get_best_sellers`)** live sales ranking & **Customer Reviews** moderation (Owner/Manager/Admin only).
+- **Admin Console (`/admin/login` → `/admin`)**: Full CRUD control for the site administrator across **Orders**, **Reservations**, **Products**, **Media Assets (Photos & Videos)**, **Users & Staff Roles**, **Customer Reviews**, **Contact Messages**, **Best Sellers**, **Restaurant Settings** (opening hours, delivery fees, zones, phone & address), and **UTF-8 CSV exports**.
 
-Keep the preview local. The restaurant, opening hours, zones and prices are examples. No published service or verified location is implied.
+---
 
-## Edit guide
+## Official Branch & Social Links
 
-| Change | Path |
+- **Location:** Kafr Abdo, Alexandria, Egypt
+- **Phone / WhatsApp:** [`+20 101 625 6336`](https://wa.me/+201016256336)
+- **Instagram:** [@parmejanoo](https://www.instagram.com/parmejanoo?hvrq=MXBrZ256eDlpcTdpMw==)
+- **TikTok:** [@parmejano8](https://www.tiktok.com/@parmejano8?_r=1&_t=ZS-9CSBkJjky0O)
+- **Facebook:** [Parmejano Facebook](https://www.facebook.com/share/1CvYdoMAVS/)
+- **Google Maps:** [Parmejano Kafr Abdo](https://www.google.com/maps/search/?api=1&query=Parmejano+Kafr+Abdo+Alexandria)
+- **Talabat:** [Parmejano on Talabat](https://www.talabat.com/egypt/parmejano)
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
 | --- | --- |
-| Brand name, heading, ingredients and labels | messages/ar.json and messages/en.json |
-| Header, site links and direction | app/[locale]/layout.tsx and components/Nav.tsx |
-| Mark, postmark and accents | components/Graphics.tsx, components/Herb.tsx and app/icon.svg |
-| Colors, fonts, spacing, motion and responsive cropping | app/globals.css and app/stage-two.css |
-| Hero composition and loading | components/Hero.tsx |
-| Home, kitchen story and delivery drawing | app/[locale]/page.tsx, components/Kitchen.tsx and components/DeliveryArt.tsx |
-| Menu, search and filters | app/[locale]/menu/page.tsx, components/Catalog.tsx and lib/presentation.ts |
-| Shared detail, sheet and direct links | components/Details.tsx, components/Sheet.tsx, components/Configurator.tsx, app/[locale]/@detail/ and app/[locale]/menu/[slug]/page.tsx |
-| Hours, zones, mode and fixture prices in piastres | lib/catalog.ts |
-| Extras, available stock, example allergen flags and selection pricing | lib/product.ts |
-| Cart reducer, storage version, fees and opening-hours check | lib/cart.ts |
-| Cart, add motion and item editing | components/Cart.tsx, components/Configurator.tsx and components/BagLines.tsx |
-| Review, preset details, order styling and receipt | components/Checkout.tsx, components/Receipt.tsx, app/orders.css and the order section of messages/{ar,en}.json |
-| Demo validation, retry key and local receipt | lib/demo-order.ts and app/api/demo/quote/route.ts |
-| Original food assets and prompts | artwork/ |
-| WebP export sizes and quality | scripts/photos.mjs and public/images/ |
+| Framework | Next.js 16 (App Router, Turbopack, `proxy.ts`) |
+| UI & Language | React 19, TypeScript 5 (strict), Tailwind CSS v4 |
+| Motion & 3D | Motion for React, Three.js (`WoodOven3D`, `Pizza3DPreview`), CSS 3D |
+| Backend & DB | Supabase (PostgreSQL, Auth, SSR Cookies, RLS, Realtime) |
+| Validation | Zod, React Hook Form |
+| Testing | Vitest (unit), Playwright + axe-core (e2e & accessibility) |
 
-Run `npm run photos` for the initial four cutouts and `node scripts/stage-two.mjs` for the remaining nine dishes and five story images. Re-align the two clip polygons via the shared --cut property if replacing the hero. The only mode is fixture. Database, staff sync and external integrations are absent.
+---
 
-Open /ar/menu/margherita?size=32&extras=mozzarella to preview a large pizza at 245 EGP. The menu accepts Arabic or English names and ingredients in either locale. Search and category state use q and group. Selection URLs carry only the size, extra IDs and quantity. The browser can copy them on localhost or HTTPS. If clipboard access fails the address bar contains the same selection. Demo prices are local estimates. All products start available. Add any slug to soldOut in lib/product.ts to exercise the disabled menu and direct detail states. Treat all allergen labels as fictional, pending verification before any real deployment.
+## Database Schema (Supabase)
 
-## Simulated order
+- `restaurant_info` — Branch identity, contact info, social links, delivery fees & zones
+- `opening_hours` — Daily hours and localization labels
+- `categories` — Menu categories & display ordering
+- `products` — Full Parmejano catalog (prices in integer piastres, availability, published/featured flags)
+- `toppings` — Extra toppings linked to compatible categories
+- `media_assets` — Venue photos & reel videos
+- `orders` — Customer orders with token-scoped RLS receipts & Realtime updates
+- `order_reviews` — Post-delivery 1–5 star ratings & comments
+- `reservations` — Table reservation requests with Realtime updates
+- `contact_messages` — Contact form submissions
+- `staff_members` — Role-based staff authorization (`admin`, `owner`, `manager`, `kitchen`)
 
-Stay on one origin throughout the demo. Development and production ports have independent browser storage. In /ar/menu add two 32 cm margheritas with extra mozzarella and one cola. Use the bag button or bottom bar to edit and continue to /ar/checkout. Pickup is 525 EGP. Delivery is 550 EGP for A and 565 EGP for B. The demo starts open for presentations. Select the closed override or Cairo schedule in the summary to rehearse closed states. Only fixed fictional information and predefined notes are available.
+---
 
-The cart lives in localStorage under forn.cart.v1 and holds only its version, product IDs, sizes, extra IDs and quantities. No customer data or prices are stored there. The draft, pending key and completed receipt use sessionStorage. An unchanged retry reuses its UUID. The same-origin demo quote endpoint rechecks selections, quantities, hours, stock, fees and current prices before the browser saves a receipt and clears the matching cart. A changed quote requires another confirmation. Offline and failed requests leave the cart intact.
+## Local Development
 
-The opaque /ar/order/[opaqueToken] receipt link works in the originating tab across reload and language switches. Browser storage is editable and unsuitable for real orders. This simulation has no server-side transaction or cross-device guarantees. Stage 4 will provide database isolation and persistent server orders.
+### Prerequisites
+- Node.js 20+ (tested with Node 26 & npm 11)
+- A Supabase project
 
-## Review
+### Setup
 
-Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`, then `npm run e2e`. Playwright launches the production server on 3210 if needed and reuses it if already running. On Windows the checks use installed Edge. On other platforms run `npx playwright install chromium`. With the preview running, `node scripts/review.mjs` captures both locales. `node scripts/check-stage.mjs` captures selected interactions. `node scripts/demo-stage.mjs` records the kitchen and configurator with Playwright FFmpeg.
+```powershell
+# 1. Install dependencies
+npm ci
 
-Run `node scripts/review-orders.mjs` to capture the Stage 3 screens in both languages. Run `node scripts/demo-orders.mjs` to record the mobile journey. See docs/PROGRESS.md for checkpoints, docs/ASSETS.md for art sources and docs/QA.md for verification. The original prompt, docs and art masters stay outside public/.
+# 2. Configure environment variables
+Copy-Item .env.example .env.local
+```
+
+Set these values in `.env.local`:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
+```
+
+### Run
+
+```powershell
+# Development server
+npm run dev -- -p 3210
+
+# Production build & preview
+npm run build
+npm run start -- -p 3210
+```
+
+Open `http://localhost:3210/ar` (Arabic) or `http://localhost:3210/en` (English).
+
+---
+
+## Quality Checks
+
+```powershell
+npm run lint
+npm run typecheck
+npm run test
+npm run build
+npm run e2e
+```
+
+---
+
+## Project Structure
+
+```text
+app/
+  [locale]/              # Bilingual routes (home, menu, build, checkout, account, about, contact, reservations, faq, staff, admin)
+  api/                   # REST endpoints (products, categories, toppings, media, orders, reviews, reservations, contact, staff, admin)
+  auth/                  # SSR sign-out and auth callbacks
+components/              # UI, motion, 3D (WoodOven3D, Pizza3DPreview, LoyaltyCard3D), maps, and dashboards
+lib/                     # Supabase clients/repo, cart pricing, builder logic, social links, localization
+public/
+  images/                # Optimized WebP product & beverage cutouts
+  media/parmejano/       # Real branch branding, photos, and reel videos
+messages/                # Arabic & English translation dictionaries
+tests/                   # Vitest unit tests & Playwright E2E specs
+```
+
+---
+
+## Deployment (Vercel)
+
+1. Import `ahmedalbarram/Parmigano-Restaurant` into **Vercel**.
+2. Add environment variables in **Project Settings → Environment Variables**:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+3. Deploy — pushes to `main` redeploy automatically.
+
+---
+
+## Author
+
+Developed by **Ahmed Mahmoud Elbarram** — Web Developer & Graphic Designer.
