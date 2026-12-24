@@ -36,7 +36,7 @@ export default async function Home({ params }: PageProps) {
   const { t, root, price } = copy(locale);
   const dict = locale === "ar" ? ar : en;
   const [
-    { videos, photos },
+    { videos },
     { data: dbRestaurant },
     { hours: hoursList },
     { reviews },
@@ -91,24 +91,65 @@ export default async function Home({ params }: PageProps) {
     t("pickup"),
     t("brand"),
   ];
-  const mosaicHrefs = [
-    root + "/about",
-    root + "/about",
-    root + "/about",
-    root + "/menu",
-    root + "/menu",
-    root + "/about",
-    root + "/contact",
-    root + "/reservations",
+  const mosaicTiles = [
+    {
+      id: "cur-10",
+      src: "/media/parmejano/photos/photo-10.jpg",
+      label: locale === "ar" ? "بيبروني نابوليتان" : "Neapolitan Pepperoni",
+      alt: locale === "ar" ? "بيتزا بيبروني نابوليتان من بارميجانو" : "Neapolitan pepperoni pizza from Parmejano",
+      href: root + "/menu",
+      featured: true,
+    },
+    {
+      id: "cur-14",
+      src: "/media/parmejano/photos/photo-14.jpg",
+      label: locale === "ar" ? "شدّة الجبنة" : "First Bite",
+      alt: locale === "ar" ? "قضمة بيتزا بجبنة موزاريلا سايحة" : "Cheese pull bite from Parmejano",
+      href: root + "/menu",
+    },
+    {
+      id: "cur-09",
+      src: "/media/parmejano/photos/photo-09.jpg",
+      label: locale === "ar" ? "بيستو وطماطم مجففة" : "Pesto & Sun-Dried",
+      alt: locale === "ar" ? "بيتزا بيستو وطماطم مجففة على الحطب" : "Wood-fired pesto and sun-dried tomato pizza",
+      href: root + "/menu",
+    },
+    {
+      id: "cur-12",
+      src: "/media/parmejano/photos/photo-12.jpg",
+      label: locale === "ar" ? "عجين 48 ساعة" : "48h Fermented",
+      alt: locale === "ar" ? "شريحة بيتزا نابوليتان بأطراف مقرمشة" : "Fresh blistered Neapolitan slice",
+      href: root + "/about",
+    },
+    {
+      id: "cur-16",
+      src: "/media/parmejano/photos/photo-16.jpg",
+      label: locale === "ar" ? "تفاصيل النكهة" : "Oven Details",
+      alt: locale === "ar" ? "لقطة قريبة للأعشاب والجبنة والسالمي" : "Macro view of herbs, mozzarella and salami",
+      href: root + "/menu",
+    },
+    {
+      id: "cur-18",
+      src: "/media/parmejano/photos/photo-18.jpg",
+      label: locale === "ar" ? "موكتيلات بارميجانو" : "Craft Drinks",
+      alt: locale === "ar" ? "مشروب بارميجانو المنعش على صينية ذهبية" : "Parmejano signature craft drink",
+      href: root + "/menu?group=coldDrinks",
+    },
+    {
+      id: "cur-22",
+      src: "/media/parmejano/photos/photo-22.jpg",
+      label: locale === "ar" ? "سلامي على الحطب" : "Salami Pizza",
+      alt: locale === "ar" ? "بيتزا سلامي نابوليتان على لوح خشبي" : "Neapolitan salami pizza on wooden peel",
+      href: root + "/menu",
+    },
+    {
+      id: "cur-23",
+      src: "/media/parmejano/photos/photo-23.jpg",
+      label: locale === "ar" ? "إسبريسو كرافت" : "Espresso Tonic",
+      alt: locale === "ar" ? "مشروب إسبريسو بارد بطبقات مميزة" : "Layered cold espresso drink",
+      href: root + "/menu?group=hotDrinks",
+    },
   ];
-  const mosaicTiles = photos.slice(0, 8).map((photo, idx) => ({
-    id: photo.id,
-    src: photo.src,
-    label: locale === "ar" ? photo.titleAr : photo.titleEn,
-    alt: locale === "ar" ? photo.titleAr : photo.titleEn,
-    href: mosaicHrefs[idx] ?? root + "/about",
-    ...(idx === 0 ? { featured: true } : {}),
-  }));
   const catGroupMap = new Map(dbCategories.map((c) => [c.slug, c.group]));
   const pizzaMenu = dbProducts
     .filter((p) => catGroupMap.get(p.category) === "pizza")
@@ -266,8 +307,8 @@ export default async function Home({ params }: PageProps) {
 
       <FoodMosaic
         tiles={mosaicTiles}
-        eyebrow={t("eyebrow")}
-        title={locale === "ar" ? "لقطات من المطبخ" : "Straight from the oven"}
+        eyebrow={locale === "ar" ? "صور حقيقية · فرع كفر عبده" : "Real Photography · Kafr Abdo"}
+        title={locale === "ar" ? "لقطات من فرن بارميجانو" : "Straight from Parmejano’s oven"}
       />
 
       <section className="wrap bistro-sheet">
