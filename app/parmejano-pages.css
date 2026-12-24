@@ -2741,3 +2741,175 @@ html[data-theme="dark"] .rv-star-btn.is-on { color: #ffd06b; }
   filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.5));
   will-change: left, top, width, height, transform, opacity;
 }
+
+/* ── Upgraded Homepage Bistro Menu Board (3-Column Live Supabase) ── */
+.bistro-sheet-card--pro {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.6rem, 3.5vw, 2.8rem);
+  border-radius: 30px;
+  border: 1px solid color-mix(in srgb, var(--ink, #241a16) 12%, transparent);
+  background: radial-gradient(circle at 88% 8%, rgba(255, 208, 107, 0.2), transparent 44%),
+    var(--surface, #fffaf0);
+  box-shadow: 0 26px 56px -26px rgba(36, 20, 12, 0.26);
+}
+.bistro-sheet-title-wrap {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 620px;
+}
+.bistro-intro {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  opacity: 0.8;
+}
+.bistro-sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+.bistro-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--ink, #241a16) 22%, transparent);
+  font-weight: 800;
+  font-size: 0.92rem;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.bistro-ghost-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--tomato, #a82717);
+  background: color-mix(in srgb, var(--tomato, #a82717) 8%, transparent);
+}
+.bistro-columns--3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-top: 1.6rem;
+}
+.bistro-col--pro {
+  padding: 1.15rem;
+  border-radius: 22px;
+  background: var(--paper, #fff4df);
+  border: 1px solid color-mix(in srgb, var(--ink, #241a16) 9%, transparent);
+}
+.bistro-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 2px dashed color-mix(in srgb, var(--ink, #241a16) 15%, transparent);
+}
+.bistro-col-head h3 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+.bistro-col-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(168, 39, 23, 0.11);
+  color: var(--tomato, #a82717);
+  white-space: nowrap;
+}
+.bistro-col--pro ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.bistro-item-link {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.72rem;
+  padding: 0.5rem 0.55rem;
+  border-radius: 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bistro-item-link:hover {
+  background: color-mix(in srgb, var(--butter, #ffd06b) 24%, transparent);
+  transform: translateX(-3px);
+}
+[dir="ltr"] .bistro-item-link:hover {
+  transform: translateX(3px);
+}
+.bistro-item-thumb {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  border-radius: 13px;
+  padding: 2px;
+  background: radial-gradient(circle, rgba(255, 208, 107, 0.36), rgba(255, 244, 223, 0.8));
+  transition: transform 0.25s ease;
+}
+.bistro-item-link:hover .bistro-item-thumb {
+  transform: scale(1.12) rotate(-5deg);
+}
+.bistro-item-copy {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 0;
+}
+.bistro-item-copy strong {
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bistro-item-copy span {
+  font-size: 0.76rem;
+  opacity: 0.7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bistro-item-price {
+  font-size: 0.84rem;
+  font-weight: 800;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(36, 83, 58, 0.11);
+  color: var(--basil, #24533a);
+  white-space: nowrap;
+}
+html[data-theme="dark"] .bistro-sheet-card--pro {
+  background: radial-gradient(circle at 88% 8%, rgba(255, 208, 107, 0.1), transparent 44%), #1b1411;
+  color: #fff3dc;
+  border-color: rgba(255, 243, 220, 0.12);
+}
+html[data-theme="dark"] .bistro-col--pro {
+  background: #140f0d;
+  border-color: rgba(255, 243, 220, 0.1);
+}
+html[data-theme="dark"] .bistro-col-badge {
+  background: rgba(255, 208, 107, 0.16);
+  color: #ffd06b;
+}
+html[data-theme="dark"] .bistro-item-price {
+  background: rgba(126, 226, 176, 0.15);
+  color: #7ee2b0;
+}
+html[data-theme="dark"] .bistro-item-thumb {
+  background: radial-gradient(circle, rgba(255, 208, 107, 0.2), rgba(255, 243, 220, 0.08));
+}
+@media (max-width: 1080px) {
+  .bistro-columns--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .bistro-columns--3 { grid-template-columns: minmax(0, 1fr); }
+}

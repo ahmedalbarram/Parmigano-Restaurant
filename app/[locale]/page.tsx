@@ -18,11 +18,14 @@ import { Arrow, Rays, Pin } from "@/components/Graphics";
 import { signatures, settings, catalog } from "@/lib/catalog";
 import { copy, readLocale, type PageProps } from "@/lib/locale";
 import {
+  fetchCategoriesFromDb,
   fetchMediaAssetsFromDb,
   fetchOpeningHoursFromDb,
+  fetchProductsFromDb,
   fetchRestaurantFromDb,
   fetchReviewsFromDb,
 } from "@/lib/supabase-repo";
+import { parmejanoImageFor } from "@/lib/parmejano-images";
 import ar from "@/messages/ar.json";
 import en from "@/messages/en.json";
 
@@ -32,13 +35,21 @@ export default async function Home({ params }: PageProps) {
   const locale = await readLocale(params);
   const { t, root, price } = copy(locale);
   const dict = locale === "ar" ? ar : en;
-  const [{ videos, photos }, { data: dbRestaurant }, { hours: hoursList }, { reviews }] =
-    await Promise.all([
-      fetchMediaAssetsFromDb(),
-      fetchRestaurantFromDb(),
-      fetchOpeningHoursFromDb(),
-      fetchReviewsFromDb(8),
-    ]);
+  const [
+    { videos, photos },
+    { data: dbRestaurant },
+    { hours: hoursList },
+    { reviews },
+    { categories: dbCategories },
+    { products: dbProducts },
+  ] = await Promise.all([
+    fetchMediaAssetsFromDb(),
+    fetchRestaurantFromDb(),
+    fetchOpeningHoursFromDb(),
+    fetchReviewsFromDb(8),
+    fetchCategoriesFromDb(),
+    fetchProductsFromDb(),
+  ]);
   const liveHours = hoursList[0];
   const delivery = dbRestaurant.deliverySettings;
   const zoneAPiastres = delivery ? delivery.zoneAFeeEgp * 100 : settings.zones.zoneA;
@@ -98,17 +109,40 @@ export default async function Home({ params }: PageProps) {
     href: mosaicHrefs[idx] ?? root + "/about",
     ...(idx === 0 ? { featured: true } : {}),
   }));
-  const sheetGroups = [
-    { key: "pizza" as const, items: catalog.pizza.slice(0, 6) },
+  const catGroupMap = new Map(dbCategories.map((c) => [c.slug, c.group]));
+  const pizzaMenu = dbProducts
+    .filter((p) => catGroupMap.get(p.category) === "pizza")
+    .slice(0, 8);
+  const sidesSweetMenu = dbProducts
+    .filter((p) => {
+      const g = catGroupMap.get(p.category);
+      return g === "sides" || g === "dessert" || g === "desserts";
+    })
+    .slice(0, 8);
+  const drinksMenu = dbProducts
+    .filter((p) => catGroupMap.get(p.category) === "drinks")
+    .slice(0, 8);
+
+  const bistroColumns = [
     {
-      key: "sides" as const,
-      items: [
-        ...catalog.sides.slice(0, 4),
-        ...catalog.drinks.slice(0, 3),
-        ...catalog.desserts.slice(0, 3),
-      ],
+      key: "pizza",
+      title: locale === "ar" ? "البيتزا النابوليتان" : "Neapolitan Pizza",
+      badge: locale === "ar" ? "عجين 48 ساعة" : "48h dough",
+      items: pizzaMenu,
     },
-  ];
+    {
+      key: "sides",
+      title: locale === "ar" ? "مقبلات وبيتزا حلوة" : "Appetizers & Sweet",
+      badge: locale === "ar" ? "للمشاركة" : "To share",
+      items: sidesSweetMenu,
+    },
+    {
+      key: "drinks",
+      title: locale === "ar" ? "مشروبات ساخنة وباردة" : "Hot & Cold Drinks",
+      badge: locale === "ar" ? "طازجة يومياً" : "Daily fresh",
+      items: drinksMenu,
+    },
+  ].filter((col) => col.items.length > 0);
   return (
     <main id="main">
       <Hero locale={locale} />
@@ -238,32 +272,69 @@ export default async function Home({ params }: PageProps) {
 
       <section className="wrap bistro-sheet">
         <Reveal>
-          <div className="bistro-sheet-card">
+          <div className="bistro-sheet-card bistro-sheet-card--pro">
             <div className="bistro-sheet-head">
-              <div>
+              <div className="bistro-sheet-title-wrap">
                 <span className="bistro-eyebrow">{t("catalog")}</span>
-                <h2>{t("menu")}</h2>
+                <h2>{locale === "ar" ? "لمحة سريعة من المنيو" : "A Taste of the Menu"}</h2>
+                <p className="bistro-intro">
+                  {locale === "ar"
+                    ? `اختيار سريع من أشهر ${dbProducts.length} صنف في بارميجانو كفر عبده — بيتزا نابوليتان على الحطب، مقبلات، بيتزا حلوة، ومشروبات ساخنة وباردة. الأسعار بالجنيه المصري.`
+                    : `A quick peek at our ${dbProducts.length} Parmejano dishes in Kafr Abdo — wood-fired Neapolitan pizzas, starters, sweet pizzas, and hot & cold drinks. Prices in EGP.`}
+                </p>
               </div>
-              <Link className="cta" href={root + "/menu"}>
-                {t("all")} <Arrow />
-              </Link>
+              <div className="bistro-sheet-actions">
+                <Link className="cta" href={root + "/menu"}>
+                  {locale === "ar"
+                    ? `شوف المنيو كامل (${dbProducts.length})`
+                    : `Full menu (${dbProducts.length})`}
+                  <Arrow />
+                </Link>
+                <Link className="bistro-ghost-btn" href={root + "/build"}>
+                  {locale === "ar" ? "صمّم بيتزتك 3D" : "Build in 3D"}
+                </Link>
+              </div>
             </div>
-            <div className="bistro-columns">
-              {sheetGroups.map((col) => (
-                <div key={col.key} className="bistro-col">
-                  <h3>{t(col.key)}</h3>
+            <div className="bistro-columns bistro-columns--3">
+              {bistroColumns.map((col) => (
+                <div key={col.key} className="bistro-col bistro-col--pro">
+                  <div className="bistro-col-head">
+                    <h3>{col.title}</h3>
+                    <span className="bistro-col-badge">{col.badge}</span>
+                  </div>
                   <ul>
-                    {col.items.map((item) => (
-                      <li key={item.id}>
-                        <Link href={root + "/menu/" + item.id} scroll={false}>
-                          <div>
-                            <strong>{t(`items.${item.id}.name`)}</strong>
-                            <span>{t(`items.${item.id}.ingredients`)}</span>
-                          </div>
-                          <bdi>{price(item.prices[0])}</bdi>
-                        </Link>
-                      </li>
-                    ))}
+                    {col.items.map((item) => {
+                      const amt = item.confirmedPricePiastres ?? item.referencePricePiastres;
+                      const ingList = locale === "ar" ? item.ingredientsAr : item.ingredientsEn;
+                      return (
+                        <li key={item.slug}>
+                          <Link href={root + "/menu?q=" + encodeURIComponent(locale === "ar" ? item.nameAr : item.nameEn)} className="bistro-item-link">
+                            {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized menu thumb */}
+                            <img
+                              src={parmejanoImageFor(item.slug, item.category)}
+                              alt=""
+                              width={46}
+                              height={46}
+                              loading="lazy"
+                              className="bistro-item-thumb"
+                            />
+                            <div className="bistro-item-copy">
+                              <strong>{locale === "ar" ? item.nameAr : item.nameEn}</strong>
+                              <span>
+                                {ingList.length > 0
+                                  ? ingList.slice(0, 3).join(locale === "ar" ? "، " : ", ")
+                                  : locale === "ar"
+                                    ? item.nameEn
+                                    : item.nameAr}
+                              </span>
+                            </div>
+                            <bdi className="bistro-item-price">
+                              {amt !== null ? price(amt) : locale === "ar" ? "—" : "TBD"}
+                            </bdi>
+                          </Link>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               ))}
