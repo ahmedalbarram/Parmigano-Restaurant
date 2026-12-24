@@ -1,0 +1,3 @@
+[
+  { "id": "opening-hours", "timezone": "Africa/Cairo", "days": "daily", "reportedOpen": "13:00", "reportedClose": "01:00", "reportedLabelEn": "Daily, 1:00 PM–1:00 AM", "reportedLabelAr": "يومياً من 1:00 ظهراً حتى 1:00 صباحاً", "alternateOpen": "11:00", "alternateNoteEn": "Another business directory reports opening at 11:00 AM. Requires owner confirmation before production launch.", "alternateNoteAr": "دليل أعمال آخر يذكر الفتح الساعة 11:00 صباحاً. يتطلب تأكيد المالك قبل الإطلاق الرسمي.", "verificationStatus": "conflicting", "ownerApproved": false }
+]

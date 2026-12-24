@@ -1,0 +1,72 @@
+{
+  "brandName": "Parmejano",
+  "arabicName": "بارميجانو",
+  "businessType": "Italian Restaurant & Pizzeria",
+  "specialization": "Neapolitan Pizza",
+  "tagline": {
+    "en": "Home of Authentic Neapolitan Pizza.",
+    "ar": "موطن البيتزا النابوليتان الأصيلة."
+  },
+  "suggestedIntro": {
+    "en": "Discover Parmejano, an Italian pizzeria in the heart of Kafr Abdo, Alexandria, specializing in Neapolitan pizza. Explore a menu of classic Italian flavors, savory creations, sweet pizzas, and refreshing beverages.",
+    "ar": "اكتشف بارميجانو، مطعم بيتزا إيطالي في قلب كفر عبده بالإسكندرية، متخصص في البيتزا النابوليتان، ويقدم مجموعة متنوعة من النكهات الإيطالية والبيتزا الحلوة والمشروبات."
+  },
+  "keywords": [
+    "Neapolitan Pizza",
+    "Italian Flavors",
+    "Italian Pizzeria",
+    "Pizza Experience",
+    "Kafr Abdo",
+    "Alexandria",
+    "Sweet Pizza",
+    "Wood-Fired Appetizers"
+  ],
+  "location": {
+    "country": "Egypt",
+    "city": "Alexandria",
+    "neighborhood": "Kafr Abdo",
+    "address": "23–29 Abd El-Qader Ragab Basha Street, Kafr Abdo, Alexandria, Egypt.",
+    "landmark": "Beside Carrefour Kafr Abdo.",
+    "postalCode": "21529",
+    "latitude": 31.2244601,
+    "longitude": 29.9497749,
+    "timezone": "Africa/Cairo"
+  },
+  "contact": {
+    "phoneLocal": "01016256336",
+    "phoneInternational": "+201016256336",
+    "phoneHref": "tel:+201016256336",
+    "email": null,
+    "whatsapp": null
+  },
+  "currency": "EGP",
+  "averageSpendPerPersonEgp": {
+    "min": 400,
+    "max": 600,
+    "verificationStatus": "published_reference"
+  },
+  "reportedServices": [
+    { "id": "dine_in", "labelEn": "Dine-in", "labelAr": "تناول الطعام داخل المطعم", "verificationStatus": "published_reference" },
+    { "id": "takeaway", "labelEn": "Takeaway", "labelAr": "استلام خارجي", "verificationStatus": "published_reference" },
+    { "id": "talabat_delivery", "labelEn": "Food delivery through Talabat", "labelAr": "التوصيل عبر طلبات", "verificationStatus": "published_reference" },
+    { "id": "table_booking", "labelEn": "Table booking (reported by third-party directory)", "labelAr": "حجز طاولات (بحسب دليل خارجي)", "verificationStatus": "unverified" },
+    { "id": "card_payments", "labelEn": "Card payments (reported by third-party listings)", "labelAr": "الدفع بالبطاقة (بحسب قوائم خارجية)", "verificationStatus": "unverified" },
+    { "id": "instapay_heylink", "labelEn": "InstaPay link available through HeyLink", "labelAr": "رابط InstaPay عبر HeyLink", "verificationStatus": "published_reference" },
+    { "id": "parking", "labelEn": "Parking (reported by business directory)", "labelAr": "موقف سيارات (بحسب دليل أعمال)", "verificationStatus": "unverified" }
+  ],
+  "officialLinks": {
+    "heylink": "https://heylink.me/Parmejano/",
+    "talabat": "https://www.talabat.com/egypt/parmejano",
+    "talabatMenuEn": "https://www.talabat.com/egypt/restaurant/774374/parmejano-kafr-abdo?aid=8315",
+    "talabatMenuAr": "https://www.talabat.com/ar/egypt/restaurant/774374/parmejano-kafr-abdo?aid=8315",
+    "googleMaps": "https://www.google.com/maps/search/?api=1&query=Parmejano+Kafr+Abdo+Alexandria",
+    "menuPdfReference": "https://drive.google.com/file/d/19XmeFKATGFzOPLv5p2Xwu9JEuNNwiJ0R/view?usp=sharing"
+  },
+  "projectStatus": {
+    "officialWebsite": false,
+    "labelEn": "Unofficial restaurant website concept — demonstration mode until owner confirmation.",
+    "labelAr": "نموذج موقع غير رسمي للمطعم — في وضع العرض التجريبي لحين اعتماد المالك.",
+    "lastReviewedDate": "2026-10-10",
+    "ownerApproved": false
+  }
+}

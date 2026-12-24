@@ -1,0 +1,630 @@
+{
+  "micro": {
+    "soundOn": "Mute oven audio",
+    "soundOff": "Enable oven audio",
+    "cursorView": "Open",
+    "cursorDrag": "Drag",
+    "cursorLift": "Lift up",
+    "comboTitle": "Complete it with",
+    "comboAdd": "Add",
+    "badges": {
+      "best": "Best seller",
+      "hot": "Spicy",
+      "new": "New"
+    }
+  },
+  "interactive": {
+    "wheel": {
+      "eyebrow": "Parmejano roulette",
+      "title": "Spin for your meal",
+      "subtitle": "Can’t decide? Switch between slices, whole pizzas, drinks, or a full combo — drag the wheel or tap Spin.",
+      "spin": "Spin it!",
+      "spinning": "Spinning…",
+      "pick": "Chef’s pick",
+      "add": "Add to cart",
+      "addCombo": "Add combo to cart",
+      "added": "Added to cart",
+      "dragHint": "Drag the wheel to spin or tap the button",
+      "modes": {
+        "slices": "Slices",
+        "pizza": "Pizzas",
+        "drinks": "Drinks",
+        "combo": "Full combo"
+      }
+    },
+    "party": {
+      "eyebrow": "Party calculator",
+      "title": "Hosting a pizza night?",
+      "subtitle": "Pick your crowd size, hunger level, and favorite pizza — we’ll calculate the exact feast and fill your cart.",
+      "people": "Number of guests",
+      "guest": "guests",
+      "mood": "Hunger mood",
+      "moods": {
+        "light": "Light bite",
+        "classic": "Classic",
+        "feast": "Starving"
+      },
+      "flavorTitle": "Favorite pizza type",
+      "pizzas": "Large 32cm pizzas",
+      "slices": "Slices",
+      "drinks": "Drinks",
+      "total": "Estimated total",
+      "fillCart": "Build my cart",
+      "filled": "Your cart is ready!",
+      "perPerson": "approx. per guest",
+      "pairedWith": "Paired with"
+    },
+    "unbox": {
+      "eyebrow": "Packaging & delivery",
+      "title": "Arrives hot, crust still crisp",
+      "subtitle": "Scroll down to open the FORN box and watch the hot pizza lift out with every heat-lock detail.",
+      "scrollCue": "Scroll to unbox",
+      "stamp": "Neapolitan · Kafr Abdo",
+      "badge1Title": "Vented double-wall box",
+      "badge1Text": "Lets excess steam escape so the rim stays blistered and crisp.",
+      "badge2Title": "Thermal insulation",
+      "badge2Text": "Lined delivery bags keep the mozzarella stretchy on arrival.",
+      "badge3Title": "Fast local zones",
+      "badge3Text": "Clear zone A & B fees upfront with zero hidden charges."
+    }
+  },
+  "builder": {
+    "addPie": "Add to cart",
+    "orderNow": "Order now",
+    "updatePie": "Update cart",
+    "preview": "Preview baking",
+    "pieceLimit": "Remove a topping before adding more pieces",
+    "qty": "Quantity",
+    "one": "topping",
+    "back": "Back to design",
+    "custom": "Custom pizza",
+    "updated": "Pizza updated in cart",
+    "nav": "Build yours",
+    "eyebrow": "Interactive oven studio",
+    "title": "Build your own pizza",
+    "subtitle": "Drag toppings straight onto the dough, pick your sauce and cheese, name it, and slide it into the fire.",
+    "sizeTitle": "Dough size",
+    "crustTitle": "Crust style",
+    "sauceTitle": "Sauce",
+    "cheeseTitle": "Cheese",
+    "toppingsTitle": "Toppings",
+    "toppingsHint": "Drag any topping onto the pizza or tap it to toggle a balanced scatter.",
+    "dropPrompt": "Drop topping here",
+    "nameLabel": "Name your pizza",
+    "namePlaceholder": "e.g. Kafr Abdo Special",
+    "defaultName": "Parmejano Custom Pie",
+    "bake": "Slide into the oven",
+    "baking": "Baking over wood fire…",
+    "readyBadge": "Fresh from the flame",
+    "readyTitle": "Your pizza is ready!",
+    "readySub": "Blistered, hot, and crafted your way — save the recipe or share it with friends.",
+    "editAgain": "Edit recipe",
+    "clearToppings": "Clear toppings",
+    "save": "Save recipe",
+    "saved": "Recipe saved!",
+    "share": "Share link",
+    "copied": "Link copied!",
+    "copyFail": "Copy the URL from the address bar",
+    "savedTitle": "Your saved recipes",
+    "savedEmpty": "No saved recipes yet. Craft your first pie and save it here!",
+    "load": "Load",
+    "delete": "Delete",
+    "total": "Estimated price",
+    "free": "Included",
+    "cm": "cm",
+    "temp": "450°C",
+    "presetsTitle": "Quick chef presets",
+    "surprise": "Surprise me!",
+    "sliceToggle": "8-slice guide",
+    "toppingsCount": "toppings",
+    "presets": {
+      "classic": "Classic Napoli",
+      "fire": "Fire Diavola",
+      "sea": "Garlic Shrimp",
+      "cheese": "Cheese Kingdom"
+    },
+    "promoEyebrow": "Interactive studio",
+    "promoTitle": "Build your own pizza",
+    "promoBody": "Choose size, sauce, cheese, drag toppings straight onto the dough, name it, and bake it live.",
+    "promoCta": "Start building",
+    "sizes": {
+      "25": "Medium",
+      "32": "Large",
+      "38": "Family"
+    },
+    "crusts": {
+      "classic": "Classic Neapolitan",
+      "garlic": "Garlic butter rim",
+      "stuffed": "Cheese stuffed"
+    },
+    "sauces": {
+      "tomato": "San Marzano tomato",
+      "cream": "White garlic cream",
+      "pesto": "Basil pesto",
+      "bbq": "Smoky BBQ"
+    },
+    "cheeses": {
+      "mozzarella": "Fresh mozzarella",
+      "extra": "Double mozzarella",
+      "four": "Four cheese",
+      "light": "Light cheese"
+    },
+    "toppings": {
+      "pepperoni": "Beef pepperoni",
+      "mushrooms": "Fresh mushrooms",
+      "olives": "Black olives",
+      "basil": "Fresh basil",
+      "jalapeno": "Hot jalapeno",
+      "onion": "Red onion",
+      "chicken": "Grilled chicken",
+      "shrimp": "Garlic shrimp",
+      "corn": "Sweet corn",
+      "cherry": "Cherry tomato"
+    }
+  },
+  "staff": {
+    "title": "Demo kitchen board",
+    "subtitle": "Local simulation to inspect orders and advance statuses inside this tab. No server sync or real customer data.",
+    "badge": "Local fixture mode",
+    "all": "All",
+    "empty": "No demo orders yet",
+    "emptyHint": "Place a demo order from the menu to manage its status transitions here.",
+    "goMenu": "Go to menu",
+    "viewReceipt": "Open receipt",
+    "advance": "Advance status",
+    "cancel": "Cancel order",
+    "confirmCancel": "Confirm cancel",
+    "keep": "Keep",
+    "reason": "Cancel reason",
+    "reset": "Reset demo orders",
+    "resetConfirm": "Clear all demo orders stored in this tab?",
+    "statusLabel": "Order status",
+    "updated": "Last updated",
+    "statuses": {
+      "new": "New",
+      "accepted": "Accepted",
+      "preparing": "Preparing",
+      "ready": "Ready",
+      "out_for_delivery": "Out for delivery",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "reasons": {
+      "customer_request": "Customer request",
+      "out_of_stock": "Ingredient sold out",
+      "closed": "Oven closed"
+    },
+    "liveHint": "Updates live when changed from the demo kitchen board."
+  },
+  "order": {
+    "cart": "Cart",
+    "yourCart": "Your cart",
+    "view": "View cart",
+    "add": "Add to cart",
+    "added": "Added to cart",
+    "saved": "Cart updated",
+    "removed": "Removed from cart",
+    "checkout": "Continue to checkout",
+    "review": "Review your order",
+    "products": "Your picks",
+    "more": "Add more items",
+    "empty": "Your cart is empty",
+    "emptyHint": "Choose a dish from the menu to get started.",
+    "menu": "Explore the menu",
+    "edit": "Edit",
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "remove": "Remove",
+    "increase": "Increase quantity of",
+    "decrease": "Decrease quantity of",
+    "close": "Close cart",
+    "subtotal": "Subtotal",
+    "fee": "Delivery",
+    "free": "Free",
+    "total": "Total",
+    "size": "Size",
+    "cm": "cm",
+    "extra": "Extras",
+    "limit": "Maximum 10 per selection. Reduce the quantity and try again.",
+    "unavailable": "An item or option is unavailable. Check your cart or reopen the menu.",
+    "changed": "Your cart changed. Check quantities and prices before confirming.",
+    "storage": "Could not save data. Enable browser storage and try again.",
+    "stale": "Unavailable choices were removed from a previous cart. Check your selections.",
+    "loading": "Preparing your order…",
+    "offline": "You’re offline. Your cart is saved. Retry when connected.",
+    "retry": "Try again",
+    "failed": "Could not confirm the order. Your cart is saved. Please try again.",
+    "closed": "The demo oven is closed. Change the demo setting or come back during opening hours.",
+    "mode": "Demo oven status",
+    "open": "Open for demo",
+    "shut": "Closed for demo",
+    "auto": "Follow Cairo time",
+    "hours": "Opening hours",
+    "fulfillment": "How would you like it?",
+    "pickup": "Pickup",
+    "delivery": "Delivery",
+    "zone": "Delivery zone",
+    "zoneA": "Zone A",
+    "zoneB": "Zone B",
+    "addressA": "Demo address A · Building 1",
+    "addressB": "Demo address B · Building 2",
+    "customer": "Fixed demo details",
+    "guest": "Demo guest",
+    "phone": "010 •••• 0000",
+    "address": "Demo address",
+    "note": "Optional note",
+    "none": "No notes",
+    "slice": "Cut pizza into 8 slices",
+    "napkins": "Extra napkins",
+    "payment": "Pay on receipt · Simulation",
+    "warning": "This is a demo order. Nothing goes to a restaurant. No payment or delivery will take place.",
+    "confirm": "Confirm demo order",
+    "busy": "Checking your order…",
+    "reprice": "Prices changed. Check the new total and confirm again.",
+    "receipt": "Demo receipt",
+    "success": "Demo order recorded",
+    "number": "Order number",
+    "local": "Open the demo kitchen in this tab to follow your order.",
+    "missing": "Receipt unavailable here",
+    "missingHint": "Open the receipt in the tab where you placed the demo order.",
+    "again": "Back to menu",
+    "itemCount": "Item count",
+    "notice": "Local demo",
+    "copied": "Link copied",
+    "copy": "Copy link to selections",
+    "finishEdit": "Save or cancel your item changes first."
+  },
+  "city": "كفر عبده",
+  "postal": "ALEXANDRIA",
+  "brand": "Parmejano",
+  "title": "Parmejano | Authentic Neapolitan Pizza in Kafr Abdo, Alexandria",
+  "desc": "Unofficial website concept for Parmejano in Kafr Abdo, Alexandria — Neapolitan pizza, appetizers, desserts, and beverages.",
+  "skip": "Skip to content",
+  "nav": "Main navigation",
+  "toggle": "Navigation links",
+  "theme": "Toggle dark mode",
+  "language": "عربي",
+  "demo": "Demo mode",
+  "menu": "Menu",
+  "story": "Our story",
+  "branch": "Find us",
+  "eyebrow": "NEAPOLITAN PIZZA · KAFR ABDO, ALEXANDRIA",
+  "first": "Home of authentic",
+  "second": "Neapolitan pizza.",
+  "intro": "Discover Parmejano, an Italian pizzeria in the heart of Kafr Abdo, Alexandria, specializing in Neapolitan pizza.",
+  "cta": "Explore the menu",
+  "heroAlt": "Wood-fired margherita with one slice pulled away",
+  "fresh": "Fresh from the oven",
+  "all": "Full menu",
+  "filterAll": "All",
+  "sizes": "Choose size",
+  "receive": "How would you like it?",
+  "pickupTitle": "Pickup",
+  "deliveryTitle": "Delivery",
+  "exampleZones": "Example delivery zones",
+  "steps": {
+    "dough": {
+      "title": "Let it rest",
+      "text": "We rest the dough, then stretch it from the center to keep the rim full of air.",
+      "alt": "Hands stretching pizza dough on a floured surface"
+    },
+    "sauce": {
+      "title": "A swirl of tomato",
+      "text": "One ladle of tomato spirals out from the center, leaving the rim bare.",
+      "alt": "A ladle spreading crushed tomato in circles over dough"
+    },
+    "toppings": {
+      "title": "Cheese and toppings",
+      "text": "We tear the mozzarella by hand and scatter it over the sauce with fresh basil.",
+      "alt": "Torn mozzarella and basil landing on the sauce"
+    },
+    "fire": {
+      "title": "Into the fire",
+      "text": "We slide the pizza onto hot stone and turn it by the flame for an even bake.",
+      "alt": "Pizza on a peel at the mouth of a wood-fired oven"
+    },
+    "finish": {
+      "title": "First bite",
+      "text": "When the crust starts to blister, we cut the pie and lift the first hot slice.",
+      "alt": "A lifted slice of freshly baked margherita"
+    }
+  },
+  "search": "Search dishes or ingredients",
+  "clear": "Clear search",
+  "noResults": "No dishes match your search",
+  "reset": "Show the full menu",
+  "results": "Dishes found",
+  "soldOut": "Sold out today",
+  "details": "View details",
+  "back": "Back to menu",
+  "close": "Close details",
+  "sizeLabel": "Size",
+  "small": "Small",
+  "large": "Large",
+  "extras": "Extras per pizza",
+  "extraNames": {
+    "mozzarella": "Mozzarella",
+    "mushrooms": "Mushrooms",
+    "olives": "Olives"
+  },
+  "quantity": "Quantity",
+  "increase": "Increase quantity",
+  "decrease": "Decrease quantity",
+  "total": "Total",
+  "preview": "Demo price preview only",
+  "allergens": "Possible allergens",
+  "allergenNames": {
+    "fish": "Fish",
+    "shellfish": "Crustaceans",
+    "milk": "Milk",
+    "wheat": "Wheat",
+    "egg": "Egg"
+  },
+  "allergenNote": "Unverified demo information",
+  "copy": "Copy link to your picks",
+  "copied": "Link copied",
+  "copyFailed": "Copy the link from the address bar",
+  "single": "One size",
+  "from": "From",
+  "currency": "EGP {amount}",
+  "size": "{cm} cm",
+  "storyTitle": "Dough to first bite",
+  "storyBody": "We let the dough rest, stretch it by hand and swirl on crushed tomatoes. The wood fire puffs the rim and chars it in spots.",
+  "location": "23–29 Abd El-Qader Ragab Basha St, Kafr Abdo, Alexandria",
+  "pickup": "Dine-in & takeaway · Delivery via Talabat",
+  "delivery": "Delivery via Talabat (or demo)",
+  "zoneA": "Zone A",
+  "zoneB": "Zone B",
+  "hours": "Daily {start} to {end}, Cairo time (pending confirmation)",
+  "disclosure": "Unofficial Parmejano website concept in demonstration mode until owner confirmation. No live orders or payments.",
+  "credit": "Concept by Ahmed Elbarram",
+  "catalog": "Reference & demo menu · Prices in Egyptian pounds",
+  "pages": {
+    "about": "About Parmejano",
+    "contact": "Contact & Location",
+    "reservations": "Reservations (Demo)",
+    "talabat": "Order on Talabat",
+    "maps": "Google Maps",
+    "heylink": "Official HeyLink",
+    "phoneLabel": "Call Parmejano"
+  },
+  "categories": "Menu categories",
+  "pizza": "Pizza",
+  "sides": "Sides",
+  "drinks": "Drinks",
+  "desserts": "Desserts",
+  "home": "Home",
+  "slices": "Slices",
+  "items": {
+    "buffalo": {
+      "name": "Buffalo ranch",
+      "ingredients": "Spicy buffalo chicken, mozzarella and a drizzle of ranch",
+      "alt": "Buffalo ranch pizza — Spicy buffalo chicken, mozzarella and a drizzle of ranch"
+    },
+    "shawarma": {
+      "name": "Beef shawarma",
+      "ingredients": "Sliced beef shawarma, red onion, pickles and mozzarella",
+      "alt": "Beef shawarma pizza — Sliced beef shawarma, red onion, pickles and mozzarella"
+    },
+    "spinach": {
+      "name": "Spinach & ricotta",
+      "ingredients": "Garlic spinach, dollops of ricotta and white sauce",
+      "alt": "Spinach & ricotta pizza — Garlic spinach, dollops of ricotta and white sauce"
+    },
+    "shrimp": {
+      "name": "Garlic shrimp",
+      "ingredients": "Shrimp, garlic and parsley on a tomato base",
+      "alt": "Garlic shrimp pizza — Shrimp, garlic and parsley on a tomato base"
+    },
+    "burger": {
+      "name": "Cheeseburger",
+      "ingredients": "Seasoned ground beef, melted cheddar and pickles",
+      "alt": "Cheeseburger pizza — Seasoned ground beef, melted cheddar and pickles"
+    },
+    "eggplant": {
+      "name": "Eggplant parm",
+      "ingredients": "Roasted eggplant, parmesan and tomato sauce",
+      "alt": "Eggplant parm pizza — Roasted eggplant, parmesan and tomato sauce"
+    },
+    "burrata": {
+      "name": "Burrata",
+      "ingredients": "Whole burrata over mozzarella, tomato and fresh basil",
+      "alt": "Burrata pizza — Whole burrata over mozzarella, tomato and fresh basil"
+    },
+    "corn": {
+      "name": "Chicken & corn",
+      "ingredients": "Roast chicken, sweet corn, mozzarella and garlic cream",
+      "alt": "Chicken & corn pizza — Roast chicken, sweet corn, mozzarella and garlic cream"
+    },
+    "tuna": {
+      "name": "Tuna & olives",
+      "ingredients": "Flaked tuna, black olives, red onion and mozzarella",
+      "alt": "Tuna & olives pizza — Flaked tuna, black olives, red onion and mozzarella"
+    },
+    "slice-cheese": {
+      "name": "Cheese slice",
+      "ingredients": "A golden slice with melted mozzarella and tomato sauce",
+      "alt": "Cheese slice — A golden slice with melted mozzarella and tomato sauce"
+    },
+    "slice-pepperoni": {
+      "name": "Pepperoni slice",
+      "ingredients": "Crisp beef pepperoni over mozzarella and tomato",
+      "alt": "Pepperoni slice — Crisp beef pepperoni over mozzarella and tomato"
+    },
+    "slice-bbq": {
+      "name": "BBQ chicken slice",
+      "ingredients": "Grilled chicken, smoky BBQ sauce, red onion and mozzarella",
+      "alt": "BBQ chicken slice — Grilled chicken, smoky BBQ sauce, red onion and mozzarella"
+    },
+    "slice-mushroom": {
+      "name": "Mushroom slice",
+      "ingredients": "Sautéed mushrooms, melted mozzarella and thyme",
+      "alt": "Mushroom slice — Sautéed mushrooms, melted mozzarella and thyme"
+    },
+    "slice-veggie": {
+      "name": "Veggie slice",
+      "ingredients": "Green peppers, tomato, olives and mozzarella",
+      "alt": "Veggie slice — Green peppers, tomato, olives and mozzarella"
+    },
+    "slice-beef": {
+      "name": "Spicy beef slice",
+      "ingredients": "Seasoned beef, sliced jalapeños and mozzarella",
+      "alt": "Spicy beef slice — Seasoned beef, sliced jalapeños and mozzarella"
+    },
+    "fries": {
+      "name": "Rosemary fries",
+      "ingredients": "Golden fries tossed with rosemary and sea salt",
+      "alt": "Rosemary fries — Golden fries tossed with rosemary and sea salt"
+    },
+    "sticks": {
+      "name": "Mozzarella sticks",
+      "ingredients": "Hot mozzarella in a crisp herb breadcrumb crust",
+      "alt": "Mozzarella sticks — Hot mozzarella in a crisp herb breadcrumb crust"
+    },
+    "wings": {
+      "name": "Buffalo wings",
+      "ingredients": "Roasted chicken wings glazed with hot sauce and butter",
+      "alt": "Buffalo wings — Roasted chicken wings glazed with hot sauce and butter"
+    },
+    "orange": {
+      "name": "Fresh orange",
+      "ingredients": "Freshly squeezed orange juice with an orange wheel",
+      "alt": "Fresh orange — Freshly squeezed orange juice with an orange wheel"
+    },
+    "peach": {
+      "name": "Peach iced tea",
+      "ingredients": "Chilled black tea with peach slices and ice",
+      "alt": "Peach iced tea — Chilled black tea with peach slices and ice"
+    },
+    "mango": {
+      "name": "Mango smoothie",
+      "ingredients": "Ripe mango blended with crushed ice and lime",
+      "alt": "Mango smoothie — Ripe mango blended with crushed ice and lime"
+    },
+    "latte": {
+      "name": "Iced latte",
+      "ingredients": "Espresso poured over cold milk and ice",
+      "alt": "Iced latte — Espresso poured over cold milk and ice"
+    },
+    "strawberry": {
+      "name": "Strawberry fizz",
+      "ingredients": "Crushed strawberries, soda, fresh mint and ice",
+      "alt": "Strawberry fizz — Crushed strawberries, soda, fresh mint and ice"
+    },
+    "shake": {
+      "name": "Chocolate shake",
+      "ingredients": "Chocolate ice cream, milk, whipped cream and chocolate shavings",
+      "alt": "Chocolate shake — Chocolate ice cream, milk, whipped cream and chocolate shavings"
+    },
+    "brownie": {
+      "name": "Brownie sundae",
+      "ingredients": "Dark chocolate brownie topped with vanilla ice cream",
+      "alt": "Brownie sundae — Dark chocolate brownie topped with vanilla ice cream"
+    },
+    "cheesecake": {
+      "name": "Berry cheesecake",
+      "ingredients": "Cream cheese on a butter biscuit base with red berry sauce",
+      "alt": "Berry cheesecake — Cream cheese on a butter biscuit base with red berry sauce"
+    },
+    "cinnamon": {
+      "name": "Cinnamon roll",
+      "ingredients": "Soft brown sugar and cinnamon swirl with cream cheese icing",
+      "alt": "Cinnamon roll — Soft brown sugar and cinnamon swirl with cream cheese icing"
+    },
+    "margherita": {
+      "name": "Margherita",
+      "ingredients": "Crushed tomato, mozzarella and fresh basil",
+      "alt": "Margherita with fresh basil"
+    },
+    "pepperoni": {
+      "name": "Beef pepperoni",
+      "ingredients": "Beef pepperoni, mozzarella and tomato sauce",
+      "alt": "Beef pepperoni with mozzarella"
+    },
+    "bbq": {
+      "name": "BBQ chicken",
+      "ingredients": "Grilled chicken, BBQ sauce, red onion and mozzarella",
+      "alt": "BBQ chicken with red onion"
+    },
+    "vegetables": {
+      "alt": "Roast vegetable pizza with peppers and zucchini",
+      "name": "Roast vegetables",
+      "ingredients": "Zucchini, peppers, onion, tomato and mozzarella"
+    },
+    "cheese": {
+      "alt": "Pizza with four melted cheeses",
+      "name": "Four cheese",
+      "ingredients": "Mozzarella, cheddar, parmesan and blue cheese"
+    },
+    "sausage": {
+      "alt": "Pizza topped with sausage and hot peppers",
+      "name": "Spicy sausage",
+      "ingredients": "Sausage, hot peppers, tomato and mozzarella"
+    },
+    "bread": {
+      "alt": "Toasted garlic bread with parsley",
+      "ingredients": "Toasted bread, garlic butter and parsley",
+      "name": "Garlic bread"
+    },
+    "wedges": {
+      "alt": "Seasoned potato wedges",
+      "ingredients": "Skin-on potatoes, paprika and salt",
+      "name": "Potato wedges"
+    },
+    "lemonade": {
+      "alt": "Iced lemonade with fresh mint",
+      "ingredients": "Fresh lemon, mint and ice",
+      "name": "Lemonade"
+    },
+    "cola": {
+      "alt": "A glass of iced cola",
+      "ingredients": "Chilled cola over ice",
+      "name": "Cola"
+    },
+    "tiramisu": {
+      "alt": "Cocoa-dusted tiramisu layers",
+      "ingredients": "Coffee-soaked ladyfingers, mascarpone and cocoa",
+      "name": "Tiramisu"
+    },
+    "cake": {
+      "alt": "Chocolate cake slice with ganache layers",
+      "ingredients": "Cocoa sponge layered with chocolate ganache",
+      "name": "Chocolate cake"
+    },
+    "truffle": {
+      "alt": "White wood-fired pizza with roasted mushrooms and thyme",
+      "ingredients": "Garlic cream base, roasted cremini mushrooms, mozzarella and fresh thyme",
+      "name": "Truffle mushroom"
+    },
+    "knots": {
+      "alt": "Four golden garlic parmesan pizza dough knots with parsley",
+      "ingredients": "Baked dough knots brushed with garlic herb butter, parmesan and parsley",
+      "name": "Garlic knots"
+    },
+    "hibiscus": {
+      "alt": "A glass of ruby iced hibiscus tea with lime and mint",
+      "ingredients": "Chilled hibiscus infusion, lime wheel, fresh mint and ice",
+      "name": "Iced hibiscus"
+    },
+    "cannoli": {
+      "alt": "Two crisp ricotta cannoli dipped in pistachio and chocolate chips",
+      "ingredients": "Crisp pastry shells, whipped ricotta, crushed pistachio and dark chocolate",
+      "name": "Ricotta cannoli"
+    },
+    "diavola": {
+      "alt": "Wood-fired pizza with crispy spicy salami, jalapeno and hot honey",
+      "ingredients": "Crushed tomato, mozzarella, spicy salami, jalapeno and hot honey drizzle",
+      "name": "Spicy honey diavola"
+    },
+    "pesto": {
+      "alt": "Wood-fired basil pesto pizza with cherry tomatoes and parmesan shavings",
+      "ingredients": "Basil pesto, blistered cherry tomatoes, mozzarella and parmesan",
+      "name": "Basil pesto"
+    },
+    "caprese": {
+      "alt": "Classic Caprese salad ring with heirloom tomatoes, fresh mozzarella and basil",
+      "ingredients": "Ripe tomatoes, fresh mozzarella, basil leaves and olive oil",
+      "name": "Caprese salad"
+    }
+  }
+}

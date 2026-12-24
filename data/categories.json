@@ -1,0 +1,13 @@
+[
+  { "id": "classic-vegetarian", "slug": "classic-vegetarian", "nameEn": "Classic & Vegetarian Pizza", "nameAr": "بيتزا كلاسيك ونباتية", "sortOrder": 1, "group": "pizza" },
+  { "id": "meat-chicken", "slug": "meat-chicken", "nameEn": "Meat & Chicken Pizza", "nameAr": "بيتزا اللحوم والفراخ", "sortOrder": 2, "group": "pizza" },
+  { "id": "seafood", "slug": "seafood", "nameEn": "Seafood Pizza", "nameAr": "بيتزا السي فود", "sortOrder": 3, "group": "pizza" },
+  { "id": "special", "slug": "special", "nameEn": "Special Pizza", "nameAr": "بيتزا خاصة", "sortOrder": 4, "group": "pizza" },
+  { "id": "sweet-pizza", "slug": "sweet-pizza", "nameEn": "Sweet Pizza", "nameAr": "بيتزا حلوة", "sortOrder": 5, "group": "dessert" },
+  { "id": "appetizers", "slug": "appetizers", "nameEn": "Appetizers", "nameAr": "مقبلات", "sortOrder": 6, "group": "sides" },
+  { "id": "mojitos", "slug": "mojitos", "nameEn": "Mojitos", "nameAr": "موهيتو", "sortOrder": 7, "group": "drinks" },
+  { "id": "smoothies", "slug": "smoothies", "nameEn": "Smoothies", "nameAr": "سموذي", "sortOrder": 8, "group": "drinks" },
+  { "id": "hot-coffee", "slug": "hot-coffee", "nameEn": "Hot Coffee", "nameAr": "قهوة ساخنة", "sortOrder": 9, "group": "drinks" },
+  { "id": "cold-coffee-frappe", "slug": "cold-coffee-frappe", "nameEn": "Cold Coffee & Frappe", "nameAr": "قهوة باردة وفرابيه", "sortOrder": 10, "group": "drinks" },
+  { "id": "iced-tea-refreshments", "slug": "iced-tea-refreshments", "nameEn": "Iced Tea & Refreshments", "nameAr": "آيس تي ومشروبات منعشة", "sortOrder": 11, "group": "drinks" }
+]

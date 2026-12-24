@@ -1,0 +1,391 @@
+/* -------------------------------------------------------------------------- */
+/* Micro-interactions: Sound Toggle, Smart Cursor, Curtain, Combo & Badges    */
+/* -------------------------------------------------------------------------- */
+
+/* 1. Optional ASMR Sound Toggle */
+.sound-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 99px;
+  color: var(--paper);
+  border: 1px solid rgba(255, 244, 223, 0.2);
+  background: rgba(36, 16, 10, 0.12);
+  transition:
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    scale 0.18s var(--ease);
+}
+.sound-toggle:hover {
+  background: rgba(255, 244, 223, 0.16);
+  border-color: rgba(255, 208, 107, 0.55);
+  color: var(--butter);
+}
+.sound-toggle[aria-pressed="true"] {
+  background: var(--butter);
+  color: #16100d;
+  border-color: var(--butter);
+  box-shadow: 0 0 0 4px rgba(255, 208, 107, 0.22);
+}
+.sound-toggle:active {
+  scale: 0.92;
+}
+:root[data-theme="dark"] .site-header .sound-toggle {
+  color: #fff3dc;
+  border-color: rgba(255, 243, 220, 0.22);
+  background: rgba(255, 243, 220, 0.05);
+}
+:root[data-theme="dark"] .site-header .sound-toggle[aria-pressed="true"] {
+  background: var(--butter);
+  color: #16100d;
+  border-color: var(--butter);
+}
+@media (max-width: 759px) {
+  .sound-toggle {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* 2. Contextual Smart Cursor (Desktop Fine Pointer Only) */
+.smart-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  pointer-events: none;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+}
+.smart-cursor-pill {
+  display: inline-grid;
+  place-items: center;
+  min-width: 68px;
+  height: 68px;
+  padding-inline: 12px;
+  border-radius: 50%;
+  background: var(--butter);
+  color: #16100d;
+  border: 2px solid #16100d;
+  box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.45);
+  font-size: 0.82rem;
+  font-weight: 850;
+  text-align: center;
+  line-height: 1.15;
+}
+
+/* 3. Page Curtain Transition */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  background-color: var(--tomato);
+  background-image: url("/grain.svg");
+}
+:root[data-theme="dark"] .page-curtain {
+  background-color: #6e180e;
+}
+.page-curtain-mark {
+  color: var(--butter);
+}
+.page-curtain-mark .oven {
+  width: 96px;
+}
+
+/* 4. Smart Combo Strip inside Cart Drawer */
+.smart-combo-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-block: 6px 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fff5da 0%, #ffe6ad 100%);
+  border: 1.5px dashed rgba(168, 39, 23, 0.35);
+}
+.smart-combo-strip img {
+  width: 52px;
+  height: 44px;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 4px 6px rgba(56, 20, 6, 0.22));
+}
+.smart-combo-copy {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  line-height: 1.25;
+}
+.smart-combo-copy span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--tomato);
+}
+.smart-combo-copy strong {
+  font-size: 0.96rem;
+  color: #16100d;
+}
+.smart-combo-copy bdi {
+  color: var(--basil);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.smart-combo-btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: var(--basil);
+  color: #fff4df;
+  font-weight: 800;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: translate 0.18s var(--ease);
+}
+.smart-combo-btn:hover {
+  translate: 0 -1px;
+}
+:root[data-theme="dark"] .smart-combo-strip {
+  background: linear-gradient(135deg, #2d2115 0%, #3a2a15 100%);
+  border-color: rgba(255, 208, 107, 0.42);
+}
+:root[data-theme="dark"] .smart-combo-copy span {
+  color: var(--butter);
+}
+:root[data-theme="dark"] .smart-combo-copy strong {
+  color: #fff3dc;
+}
+:root[data-theme="dark"] .smart-combo-copy bdi {
+  color: #9be0b5;
+}
+:root[data-theme="dark"] .smart-combo-btn {
+  background: var(--butter);
+  color: #16100d;
+}
+
+/* 5. Animated Postal-Stamp Badges on Menu Cards */
+.stamp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 4px;
+  border: 1.5px dashed currentColor;
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0.03em;
+  transform: rotate(-3deg);
+  transform-origin: center;
+  animation: stamp-sway 4.4s ease-in-out infinite alternate;
+}
+.stamp-badge[data-kind="best"] {
+  color: var(--tomato);
+  background: rgba(255, 208, 107, 0.32);
+}
+.stamp-badge[data-kind="hot"] {
+  color: #fff3dc;
+  background: #b8281d;
+  border-color: #ffd06b;
+}
+.stamp-badge[data-kind="new"] {
+  color: #17402a;
+  background: rgba(155, 224, 181, 0.34);
+}
+:root[data-theme="dark"] .stamp-badge[data-kind="best"] {
+  color: var(--butter);
+  background: rgba(255, 208, 107, 0.16);
+}
+:root[data-theme="dark"] .stamp-badge[data-kind="new"] {
+  color: #9be0b5;
+  background: rgba(91, 164, 120, 0.2);
+}
+@keyframes stamp-sway {
+  from {
+    transform: rotate(-4deg) translateY(0);
+  }
+  to {
+    transform: rotate(3deg) translateY(-2px);
+  }
+}
+
+/* 6. Enhanced Cinematic Modal Sheet Backdrop */
+.sheet::backdrop {
+  background: rgba(20, 12, 8, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-badge {
+    animation: none;
+  }
+  .smart-cursor,
+  .page-curtain {
+    display: none;
+  }
+}
+
+/* Scoped styles for Parmejano informational pages (reuses existing tokens) */
+.parmejano-page {
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  min-height: 70svh;
+}
+.parmejano-inner {
+  display: grid;
+  gap: 2.25rem;
+}
+.parmejano-h1 {
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  line-height: 1.15;
+  margin: 0;
+}
+.parmejano-lead {
+  max-width: 65ch;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  margin: 0;
+  opacity: 0.9;
+}
+.parmejano-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+.parmejano-card {
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 14px;
+  padding: 1.4rem;
+  background: color-mix(in srgb, currentColor 3%, transparent);
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+}
+.parmejano-card h2 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+.parmejano-muted {
+  opacity: 0.72;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0;
+}
+.parmejano-link {
+  color: var(--tomato, #a82717);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.parmejano-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+.parmejano-phone {
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: inherit;
+}
+.parmejano-section {
+  display: grid;
+  gap: 1rem;
+}
+.parmejano-section h2 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+.parmejano-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+.parmejano-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+.parmejano-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.parmejano-notice {
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  border: 1px dashed color-mix(in srgb, currentColor 28%, transparent);
+  display: grid;
+  gap: 0.35rem;
+}
+.parmejano-notice p {
+  margin: 0;
+}
+.parmejano-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+.contact-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 680px;
+}
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+.field-label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.field-label input,
+.field-label textarea {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  width: 100%;
+}
+.field-note {
+  margin: 0;
+  font-size: 0.88rem;
+  opacity: 0.75;
+  line-height: 1.5;
+}
+.form-alert {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  font-weight: 600;
+  border: 1px solid currentColor;
+}
+.form-alert.is-ok {
+  color: var(--basil, #24533a);
+}
+.form-alert.is-error {
+  color: var(--tomato, #a82717);
+}
+html[data-theme="dark"] .form-alert.is-ok {
+  color: #7ee2b0;
+}
+html[data-theme="dark"] .form-alert.is-error,
+html[data-theme="dark"] .parmejano-link {
+  color: #ffd06b;
+}

@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.env*
+!.env.example
+test-results/
+playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.art-cache/
+photos and videos/
+artwork/
+docs/review*/
+docs/*.png
+docs/*.webm

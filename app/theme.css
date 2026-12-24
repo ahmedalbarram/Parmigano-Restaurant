@@ -1,0 +1,813 @@
+/* -------------------------------------------------------------------------- */
+/* Upgraded Header & Utilities (Light + Dark)                                 */
+/* -------------------------------------------------------------------------- */
+.site-header {
+  background-color: color-mix(in srgb, var(--tomato) 94%, #24100a);
+  background-image: url("/grain.svg");
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 244, 223, 0.22);
+  box-shadow: 0 10px 30px -18px rgba(42, 8, 4, 0.55);
+  transition:
+    background-color 0.28s var(--ease),
+    border-color 0.28s var(--ease),
+    box-shadow 0.28s var(--ease);
+}
+.site-header .mast {
+  border-bottom: 0;
+}
+#nav-links {
+  gap: 8px;
+  padding: 5px;
+  border-radius: 99px;
+  background: rgba(36, 16, 10, 0.16);
+  border: 1px solid rgba(255, 244, 223, 0.16);
+}
+#nav-links a {
+  min-height: 40px;
+  padding-inline: 18px;
+  border-radius: 99px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--paper);
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+#nav-links a::after {
+  display: none;
+}
+#nav-links a:hover {
+  background: rgba(255, 244, 223, 0.14);
+  color: var(--butter);
+}
+#nav-links a[aria-current="page"] {
+  background: var(--butter);
+  color: var(--ink);
+  box-shadow: 0 4px 12px -4px rgba(36, 16, 10, 0.45);
+}
+.utilities {
+  gap: 10px;
+}
+@media (max-width: 355px) {
+  .site-header .utilities { gap: 2px }
+  .site-header .brand .oven { width: 32px }
+  [dir="ltr"] .site-header .brand { font-size: 1.22rem }
+}
+.demo {
+  padding: 6px 12px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 244, 223, 0.22);
+  background: rgba(36, 16, 10, 0.14);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.locale {
+  min-height: 42px;
+  padding-inline: 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 244, 223, 0.18);
+  transition:
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+.locale:hover {
+  background: rgba(255, 244, 223, 0.14);
+  border-color: rgba(255, 208, 107, 0.45);
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 99px;
+  color: var(--paper);
+  border: 1px solid rgba(255, 244, 223, 0.2);
+  background: rgba(36, 16, 10, 0.12);
+  transition:
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    scale 0.18s var(--ease);
+}
+.theme-toggle:hover {
+  background: rgba(255, 244, 223, 0.16);
+  border-color: rgba(255, 208, 107, 0.55);
+  color: var(--butter);
+}
+.theme-toggle:active {
+  scale: 0.92;
+}
+@media (max-width: 759px) {
+  #nav-links {
+    background: var(--tomato);
+    border-radius: 0 0 22px 22px;
+    border-inline: 0;
+    border-top: 1px solid rgba(255, 244, 223, 0.16);
+    padding: 12px var(--edge) 18px;
+  }
+  #nav-links a {
+    border-radius: 14px;
+    padding-inline: 14px;
+  }
+  .demo {
+    display: none;
+  }
+  .locale {
+    padding-inline: 8px;
+    min-height: 38px;
+    border: 0;
+  }
+  .theme-toggle {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Upgraded Footer (Light + Dark)                                             */
+/* -------------------------------------------------------------------------- */
+.site-footer {
+  position: relative;
+  background-color: #1c130f;
+  background-image:
+    radial-gradient(
+      55% 85% at 50% 0%,
+      rgba(168, 39, 23, 0.22) 0%,
+      transparent 70%
+    ),
+    url("/grain.svg");
+  color: #fff4df;
+  border-top: 3px solid var(--tomato);
+  padding-block: clamp(50px, 6vw, 80px) max(30px, env(safe-area-inset-bottom));
+}
+.footer-brand {
+  color: #ffd06b;
+  margin-bottom: 14px;
+}
+.footer-col h3 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  color: #ffd06b;
+}
+.footer-col h3::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 28px;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--tomato);
+}
+.footer-col a {
+  padding-block: 3px;
+  transition:
+    color 0.2s var(--ease),
+    translate 0.2s var(--ease);
+}
+.footer-col a:hover {
+  color: #ffd06b;
+  translate: -3px 0;
+}
+[dir="ltr"] .footer-col a:hover {
+  translate: 3px 0;
+}
+.footer-col .locale {
+  margin-top: 6px;
+  background: rgba(255, 244, 223, 0.08);
+  border-color: rgba(255, 208, 107, 0.25);
+  color: #fff4df;
+}
+.footer-col .locale:hover {
+  background: #ffd06b;
+  color: #1c130f;
+  border-color: #ffd06b;
+  translate: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Luxury Wood-Fired Dark Mode                                                */
+/* -------------------------------------------------------------------------- */
+:root[data-theme="dark"] {
+  --paper: #0d0d0c;
+  --ink: #f7f5f0;
+  --surface: #161614;
+  --surface-tint: #21201d;
+  --tomato: #e3342f;
+  --basil: #29a847;
+  --butter: #f5c84c;
+  --rule: 1px solid rgba(247, 245, 240, 0.14);
+  --rule-strong: 1px solid rgba(247, 245, 240, 0.24);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.4);
+  --shadow-card:
+    0 1px 0 rgba(247, 245, 240, 0.05) inset,
+    0 16px 38px -18px rgba(0, 0, 0, 0.78);
+  --shadow-card-hover:
+    0 1px 0 rgba(245, 200, 76, 0.18) inset,
+    0 24px 48px -18px rgba(0, 0, 0, 0.9);
+  --shadow-btn: 0 10px 26px -10px rgba(0, 0, 0, 0.7);
+  --shadow-sheet: 0 32px 90px -20px rgba(0, 0, 0, 0.92);
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] body {
+  background: var(--paper);
+  color: var(--ink);
+  transition:
+    background-color 0.28s var(--ease),
+    color 0.28s var(--ease);
+}
+
+/* Dark Header & Hero */
+:root[data-theme="dark"] .site-header {
+  background-color: rgba(13, 13, 12, 0.94);
+  color: #f7f5f0;
+  border-bottom-color: rgba(247, 245, 240, 0.14);
+  box-shadow: 0 12px 34px -18px rgba(0, 0, 0, 0.9);
+}
+:root[data-theme="dark"] .site-header .brand,
+:root[data-theme="dark"] .site-header .locale,
+:root[data-theme="dark"] .site-header .theme-toggle,
+:root[data-theme="dark"] .site-header .cart-trigger,
+:root[data-theme="dark"] .site-header #nav-trigger,
+:root[data-theme="dark"] .site-header #nav-links a {
+  color: #fff3dc;
+}
+:root[data-theme="dark"] .site-header #nav-links a:hover,
+:root[data-theme="dark"] .site-header .locale:hover,
+:root[data-theme="dark"] .site-header .theme-toggle:hover {
+  color: var(--butter);
+}
+:root[data-theme="dark"] #nav-links {
+  background: rgba(255, 243, 220, 0.05);
+  border-color: rgba(255, 243, 220, 0.12);
+}
+:root[data-theme="dark"] .site-header #nav-links a[aria-current="page"] {
+  background: var(--butter);
+  color: #16100d;
+}
+:root[data-theme="dark"] .site-header .cart-trigger span {
+  color: #16100d;
+  background: var(--butter);
+}
+:root[data-theme="dark"] .site-header .locale,
+:root[data-theme="dark"] .site-header .theme-toggle {
+  border-color: rgba(255, 243, 220, 0.22);
+  background: rgba(255, 243, 220, 0.05);
+}
+:root[data-theme="dark"] .demo {
+  background: rgba(209, 72, 54, 0.18);
+  border-color: rgba(209, 72, 54, 0.42);
+  color: #ffe8c8;
+}
+:root[data-theme="dark"] .hero,
+:root[data-theme="dark"] .hero-scroll-stage {
+  background-color: #6e180e;
+  color: #fff3dc;
+}
+:root[data-theme="dark"] .cta {
+  background: var(--butter);
+  color: #16100d;
+}
+:root[data-theme="dark"] .cta:hover {
+  background: #fff3dc;
+  color: #16100d;
+}
+:root[data-theme="dark"] .ticker {
+  background: #0f0a08;
+  border-block-color: rgba(255, 208, 107, 0.16);
+}
+:root[data-theme="dark"] .checker-band {
+  background-color: #16100d;
+}
+:root[data-theme="dark"] .checker-band-basil {
+  background-image:
+    linear-gradient(45deg, #1d4630 25%, transparent 25%),
+    linear-gradient(-45deg, #1d4630 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1d4630 75%),
+    linear-gradient(-45deg, transparent 75%, #1d4630 75%);
+}
+:root[data-theme="dark"] .poster-band {
+  background:
+    radial-gradient(
+      52% 85% at 50% 50%,
+      rgba(255, 208, 107, 0.12) 0%,
+      transparent 72%
+    ),
+    #1a120e;
+}
+:root[data-theme="dark"] .poster-word {
+  color: #f0644e;
+}
+
+/* Dark Cards & Surfaces */
+:root[data-theme="dark"] .dish,
+:root[data-theme="dark"] .menu-dish,
+:root[data-theme="dark"] .bistro-sheet-card,
+:root[data-theme="dark"] .branch-card,
+:root[data-theme="dark"] .branch-art-frame,
+:root[data-theme="dark"] .product-page,
+:root[data-theme="dark"] .cart-line,
+:root[data-theme="dark"] .staff-card,
+:root[data-theme="dark"] .staff-kpi {
+  background: var(--surface);
+  border-color: rgba(255, 243, 220, 0.1);
+}
+:root[data-theme="dark"] .bento-signatures .dish[data-tone="butter"],
+:root[data-theme="dark"] .product-list-kinetic .menu-dish[data-tone="butter"] {
+  background: linear-gradient(145deg, #2b2016 0%, #362614 100%);
+  border-color: rgba(255, 208, 107, 0.22);
+}
+:root[data-theme="dark"] .product-list-kinetic .menu-dish[data-tone="sage"] {
+  background: linear-gradient(145deg, #16241c 0%, #1d3025 100%);
+  border-color: rgba(91, 164, 120, 0.24);
+}
+:root[data-theme="dark"] .bento-signatures li[data-featured="true"] .dish,
+:root[data-theme="dark"] .product-list-kinetic li[data-featured="true"] .menu-dish {
+  background:
+    radial-gradient(
+      62% 85% at 22% 50%,
+      rgba(255, 208, 107, 0.12) 0%,
+      transparent 72%
+    ),
+    var(--surface);
+}
+:root[data-theme="dark"] .dish p,
+:root[data-theme="dark"] .product-info p,
+:root[data-theme="dark"] .product-desc,
+:root[data-theme="dark"] .bistro-col li span,
+:root[data-theme="dark"] .branch-hours,
+:root[data-theme="dark"] .branch-tile p,
+:root[data-theme="dark"] .staff-subtitle,
+:root[data-theme="dark"] .staff-method,
+:root[data-theme="dark"] .staff-lines li span,
+:root[data-theme="dark"] .staff-kpi span,
+:root[data-theme="dark"] .checkout-address-hint {
+  color: rgba(255, 243, 220, 0.74);
+}
+:root[data-theme="dark"] .dish-index {
+  color: rgba(255, 208, 107, 0.16);
+}
+:root[data-theme="dark"] .bistro-col li a:hover {
+  background: rgba(255, 208, 107, 0.1);
+}
+:root[data-theme="dark"] .branch-tile {
+  background: #1a1310;
+  border-color: rgba(91, 164, 120, 0.22);
+}
+:root[data-theme="dark"] .mosaic-section {
+  background: #0f0a08;
+}
+
+/* Dark Story Stage */
+:root[data-theme="dark"] .story-stage,
+:root[data-theme="dark"] .story-static {
+  background-color: #132b1e;
+}
+:root[data-theme="dark"] .story-head .full {
+  color: #fff3dc;
+}
+:root[data-theme="dark"] .story-dot[data-active="true"] {
+  background: var(--butter);
+  color: #16100d;
+}
+
+/* Dark Menu Filters & Search */
+:root[data-theme="dark"] .lookup {
+  background: var(--surface);
+  border-color: rgba(91, 164, 120, 0.4);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .lookup input {
+  color: var(--ink);
+}
+:root[data-theme="dark"] .lookup input::placeholder {
+  color: rgba(255, 243, 220, 0.56);
+}
+:root[data-theme="dark"] .menu-filters {
+  background: rgba(22, 16, 13, 0.86);
+}
+:root[data-theme="dark"] .menu-filters-kinetic .menu-filter-btn {
+  color: #c8dfc9;
+}
+:root[data-theme="dark"] .menu-filters-kinetic .menu-filter-btn[aria-pressed="true"] {
+  color: #16100d;
+}
+:root[data-theme="dark"] .menu-filter-pill {
+  background: var(--butter);
+}
+:root[data-theme="dark"] .menu-group-tag {
+  background: rgba(91, 164, 120, 0.16);
+  color: #9be0b5;
+}
+
+/* Dark Configurator, Sheet, Cart, Checkout & Receipt */
+:root[data-theme="dark"] .sheet,
+:root[data-theme="dark"] .cart-drawer {
+  background: #1a120e;
+  color: var(--ink);
+  border-color: rgba(255, 243, 220, 0.12);
+}
+:root[data-theme="dark"] .product-tools,
+:root[data-theme="dark"] .dismiss,
+:root[data-theme="dark"] .bag-head {
+  background: #1a120e;
+  color: var(--ink);
+}
+:root[data-theme="dark"] .food-stage-elevated {
+  background:
+    radial-gradient(
+      68% 68% at 50% 48%,
+      rgba(255, 208, 107, 0.18) 0%,
+      rgba(255, 208, 107, 0.04) 56%,
+      transparent 80%
+    ),
+    #241a15;
+  border-color: rgba(255, 208, 107, 0.14);
+}
+:root[data-theme="dark"] .size-picks-elevated label.size-card {
+  background: #241a15;
+  border-color: rgba(255, 243, 220, 0.2);
+  color: #fff3dc;
+}
+:root[data-theme="dark"] .size-picks-elevated label.size-card:hover {
+  background: #2d211a;
+  border-color: rgba(255, 208, 107, 0.55);
+}
+:root[data-theme="dark"] .size-picks-elevated label.size-card bdi {
+  color: #9be0b5;
+}
+:root[data-theme="dark"] .size-picks-elevated label.size-card[data-selected="true"] {
+  background: linear-gradient(145deg, #ffe7aa 0%, #ffd06b 100%);
+  color: #16100d;
+  border-color: var(--butter);
+}
+:root[data-theme="dark"] .size-picks-elevated label.size-card[data-selected="true"] > span:not(.size-card-bg),
+:root[data-theme="dark"] .size-picks-elevated label.size-card[data-selected="true"] bdi {
+  color: #16100d;
+}
+:root[data-theme="dark"] .extras label:has(:checked) {
+  background: rgba(255, 208, 107, 0.14);
+  color: var(--butter);
+}
+:root[data-theme="dark"] .quote-bar,
+:root[data-theme="dark"] .bag-foot,
+:root[data-theme="dark"] .bill {
+  background-color: #173525;
+  color: #fff3dc;
+}
+:root[data-theme="dark"] .quote-bar button,
+:root[data-theme="dark"] .bag-foot .cta,
+:root[data-theme="dark"] .bill .cta {
+  background: var(--butter);
+  color: #16100d;
+}
+:root[data-theme="dark"] .line-thumb {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 208, 107, 0.18) 0%,
+    rgba(34, 25, 20, 0.9) 76%
+  );
+  border-color: rgba(255, 243, 220, 0.08);
+}
+:root[data-theme="dark"] .cart-options {
+  background: #16100d;
+  border-color: rgba(255, 243, 220, 0.12);
+}
+:root[data-theme="dark"] .order-step {
+  background: var(--surface);
+  color: rgba(255, 243, 220, 0.56);
+  border-color: rgba(255, 243, 220, 0.12);
+}
+:root[data-theme="dark"] .order-step[data-done="true"] {
+  color: #9be0b5;
+  background: rgba(91, 164, 120, 0.14);
+}
+:root[data-theme="dark"] .order-step[data-active="true"] {
+  background: var(--butter);
+  color: #16100d;
+  border-color: var(--butter);
+}
+:root[data-theme="dark"] .method-picks label.method-card {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: rgba(255, 243, 220, 0.2);
+}
+:root[data-theme="dark"] .method-picks label.method-card[data-selected="true"] {
+  background: var(--butter);
+  color: #16100d;
+  border-color: var(--butter);
+}
+:root[data-theme="dark"] .select-menu-trigger {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: rgba(255, 243, 220, 0.2);
+}
+:root[data-theme="dark"] .select-menu-list {
+  background: #241a15;
+  color: var(--ink);
+  border-color: rgba(255, 243, 220, 0.14);
+}
+:root[data-theme="dark"] .select-menu-option[data-selected="true"] {
+  background: var(--butter);
+  color: #16100d;
+}
+:root[data-theme="dark"] .ticket {
+  background: #241a15 url("/grain.svg");
+  color: var(--ink);
+  border-color: rgba(255, 243, 220, 0.14);
+}
+:root[data-theme="dark"] .ticket::after {
+  background:
+    linear-gradient(135deg, #241a15 50%, transparent 50%),
+    linear-gradient(225deg, #241a15 50%, transparent 50%);
+  background-size: 20px 20px;
+  background-repeat: repeat-x;
+}
+:root[data-theme="dark"] .receipt-tracker {
+  background: #1a1310;
+  border-color: rgba(91, 164, 120, 0.28);
+}
+:root[data-theme="dark"] .status-stepper li {
+  color: rgba(255, 243, 220, 0.45);
+}
+:root[data-theme="dark"] .status-stepper li[data-done="true"] {
+  color: #9be0b5;
+}
+:root[data-theme="dark"] .status-stepper li[data-active="true"] {
+  color: var(--butter);
+}
+:root[data-theme="dark"] .status-stepper li[data-active="true"] .status-step-dot {
+  background: var(--butter);
+}
+:root[data-theme="dark"] .site-footer {
+  background-color: #0e0907;
+  border-top-color: rgba(255, 208, 107, 0.28);
+}
+:root[data-theme="dark"] .staff-filter-btn {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: rgba(255, 243, 220, 0.14);
+}
+:root[data-theme="dark"] .staff-filter-btn[aria-pressed="true"] {
+  color: #16100d;
+  border-color: var(--butter);
+}
+:root[data-theme="dark"] .staff-filter-pill {
+  background: var(--butter);
+}
+:root[data-theme="dark"] .staff-btn-ghost {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: rgba(255, 243, 220, 0.2);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Dark Mode Text Contrast & Readability Sweep (All Pages & States)           */
+/* -------------------------------------------------------------------------- */
+:root[data-theme="dark"] h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] h4,
+:root[data-theme="dark"] p,
+:root[data-theme="dark"] li,
+:root[data-theme="dark"] legend,
+:root[data-theme="dark"] label,
+:root[data-theme="dark"] strong {
+  color: inherit;
+}
+
+/* Primary & Secondary headings / links on dark backgrounds */
+:root[data-theme="dark"] .section-head h2,
+:root[data-theme="dark"] .menu-title h1,
+:root[data-theme="dark"] #product-title,
+:root[data-theme="dark"] .ordering h1,
+:root[data-theme="dark"] .receipt-page h1,
+:root[data-theme="dark"] .staff-head h1,
+:root[data-theme="dark"] .catalog h1,
+:root[data-theme="dark"] .catalog h2,
+:root[data-theme="dark"] .bag-head h2,
+:root[data-theme="dark"] .empty-cart h2,
+:root[data-theme="dark"] .bento-signatures li[data-featured="true"] .dish h3,
+:root[data-theme="dark"] .product-list-kinetic li[data-featured="true"] .product-info h2 {
+  color: #ff8f78;
+}
+
+:root[data-theme="dark"] .full,
+:root[data-theme="dark"] .price-row span,
+:root[data-theme="dark"] .product-info strong,
+:root[data-theme="dark"] .back-link,
+:root[data-theme="dark"] .product-tools a,
+:root[data-theme="dark"] .more-link,
+:root[data-theme="dark"] .line-actions .remove-line,
+:root[data-theme="dark"] .bag-head button,
+:root[data-theme="dark"] .dismiss {
+  color: #ff9c87;
+}
+
+:root[data-theme="dark"] .branch-meta,
+:root[data-theme="dark"] .branch-tile h3,
+:root[data-theme="dark"] .bistro-eyebrow,
+:root[data-theme="dark"] .bistro-col h3,
+:root[data-theme="dark"] .checkout-choices h2,
+:root[data-theme="dark"] .fulfill-choice legend,
+:root[data-theme="dark"] .fulfillment h3,
+:root[data-theme="dark"] .allergy,
+:root[data-theme="dark"] .copy-pick,
+:root[data-theme="dark"] .line-actions button,
+:root[data-theme="dark"] .quantity button,
+:root[data-theme="dark"] .counter button,
+:root[data-theme="dark"] .ticket-kicker,
+:root[data-theme="dark"] .categories a {
+  color: #9be0b5;
+}
+
+:root[data-theme="dark"] .price-row strong,
+:root[data-theme="dark"] .dish h3,
+:root[data-theme="dark"] .product-info h2,
+:root[data-theme="dark"] .bistro-col li strong,
+:root[data-theme="dark"] .line-summary h3,
+:root[data-theme="dark"] .staff-lines li strong,
+:root[data-theme="dark"] .staff-card-total strong,
+:root[data-theme="dark"] .quantity strong,
+:root[data-theme="dark"] .quantity span,
+:root[data-theme="dark"] .counter span,
+:root[data-theme="dark"] .select-menu-label,
+:root[data-theme="dark"] .select-menu-option,
+:root[data-theme="dark"] .catalog li h3 {
+  color: #fff3dc;
+}
+
+:root[data-theme="dark"] .price-row strong bdi,
+:root[data-theme="dark"] .options bdi,
+:root[data-theme="dark"] .line-summary bdi,
+:root[data-theme="dark"] .ticket li bdi,
+:root[data-theme="dark"] .ticket .grand,
+:root[data-theme="dark"] .staff-card-total bdi,
+:root[data-theme="dark"] .bistro-col li bdi,
+:root[data-theme="dark"] .variants bdi {
+  color: #9be0b5;
+}
+
+:root[data-theme="dark"] .bistro-col li bdi,
+:root[data-theme="dark"] .variants bdi {
+  color: #ffd06b;
+}
+
+:root[data-theme="dark"] .catalog li p,
+:root[data-theme="dark"] .line-summary p,
+:root[data-theme="dark"] .receipt-tracker-foot,
+:root[data-theme="dark"] .empty-cart p,
+:root[data-theme="dark"] .ticket p,
+:root[data-theme="dark"] .menu-title p {
+  color: rgba(255, 243, 220, 0.78);
+}
+
+:root[data-theme="dark"] .menu-dish[aria-disabled] {
+  color: #b8a496;
+}
+
+/* Borders & dashed separators inside dark cards */
+:root[data-theme="dark"] .price-row,
+:root[data-theme="dark"] .fulfillment h3,
+:root[data-theme="dark"] .bistro-sheet-head,
+:root[data-theme="dark"] .options div + div,
+:root[data-theme="dark"] .staff-lines,
+:root[data-theme="dark"] .receipt-tracker-foot,
+:root[data-theme="dark"] .ticket-head {
+  border-color: rgba(255, 243, 220, 0.18);
+}
+
+:root[data-theme="dark"] .bistro-col li a {
+  border-bottom-color: rgba(255, 243, 220, 0.12);
+}
+
+:root[data-theme="dark"] .counter,
+:root[data-theme="dark"] .quantity div {
+  border-color: rgba(155, 224, 181, 0.45);
+}
+
+/* Soften warm radial card glow in dark mode so cream text stays crisp */
+:root[data-theme="dark"] .dish::before,
+:root[data-theme="dark"] .menu-dish::before {
+  opacity: 0.28;
+}
+
+/* Buttons, badges & chips with butter/yellow fill must always use dark ink */
+:root[data-theme="dark"] .cta,
+:root[data-theme="dark"] .quote-bar button,
+:root[data-theme="dark"] .bag-foot .cta,
+:root[data-theme="dark"] .bill .cta,
+:root[data-theme="dark"] .cart-trigger span,
+:root[data-theme="dark"] .cart-bar b,
+:root[data-theme="dark"] .stage-size-pill,
+:root[data-theme="dark"] .order-step[data-active="true"],
+:root[data-theme="dark"] .menu-filters-kinetic .menu-filter-btn[aria-pressed="true"],
+:root[data-theme="dark"] .staff-filter-btn[aria-pressed="true"],
+:root[data-theme="dark"] .size-picks-elevated label.size-card[data-selected="true"],
+:root[data-theme="dark"] .size-picks-elevated label.size-card[data-selected="true"] span,
+:root[data-theme="dark"] .size-picks-elevated label.size-card[data-selected="true"] bdi,
+:root[data-theme="dark"] .method-picks label.method-card[data-selected="true"],
+:root[data-theme="dark"] .method-picks label.method-card[data-selected="true"] span,
+:root[data-theme="dark"] .select-menu-option[data-selected="true"],
+:root[data-theme="dark"] .select-menu[data-tone="dark"] .select-menu-option[data-selected="true"],
+:root[data-theme="dark"] .status-chip[data-status="new"] {
+  color: #16100d;
+}
+:root[data-theme="dark"] .stage-size-pill {
+  color: var(--butter);
+  background: #0f0a08;
+  border: 1px solid rgba(255, 208, 107, 0.35);
+}
+
+/* Status chips & staff elements in dark mode */
+:root[data-theme="dark"] .status-chip[data-status="accepted"],
+:root[data-theme="dark"] .status-chip[data-status="preparing"] {
+  background: rgba(209, 72, 54, 0.24);
+  color: #ffb09e;
+}
+:root[data-theme="dark"] .status-chip[data-status="ready"],
+:root[data-theme="dark"] .status-chip[data-status="out_for_delivery"],
+:root[data-theme="dark"] .status-chip[data-status="completed"] {
+  background: #1f5939;
+  color: #fff3dc;
+}
+:root[data-theme="dark"] .status-chip[data-status="cancelled"] {
+  background: rgba(255, 243, 220, 0.12);
+  color: rgba(255, 243, 220, 0.72);
+}
+:root[data-theme="dark"] .staff-badge {
+  background: rgba(209, 72, 54, 0.22);
+  color: #ffb09e;
+}
+:root[data-theme="dark"] .staff-kpi strong {
+  color: #fff3dc;
+}
+:root[data-theme="dark"] .staff-kpi[data-accent="tomato"] strong {
+  color: #ff9c87;
+}
+:root[data-theme="dark"] .staff-kpi[data-accent="basil"] strong {
+  color: #9be0b5;
+}
+:root[data-theme="dark"] .staff-confirm-box {
+  background: #241a15;
+  color: #fff3dc;
+}
+:root[data-theme="dark"] .staff-btn-danger-outline {
+  border-color: rgba(255, 143, 120, 0.55);
+  color: #ff9c87;
+}
+:root[data-theme="dark"] .staff-reason {
+  color: #ff9c87;
+}
+
+/* Ticket number & alerts */
+:root[data-theme="dark"] .ticket-number {
+  background: rgba(155, 224, 181, 0.14);
+  color: #9be0b5;
+}
+:root[data-theme="dark"] .order-error {
+  background: #2e1814;
+  color: #ffb09e;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 143, 120, 0.35);
+}
+:root[data-theme="dark"] .select-menu-trigger:hover:not(:disabled) {
+  background: #2b2019;
+  border-color: var(--butter);
+}
+:root[data-theme="dark"] .select-menu-option:hover {
+  background: rgba(255, 208, 107, 0.14);
+}
+:root[data-theme="dark"] .select-menu-meta {
+  color: #ffd06b;
+  background: rgba(255, 208, 107, 0.16);
+}
+:root[data-theme="dark"] .bill .select-menu-label,
+:root[data-theme="dark"] .bill .money-line span,
+:root[data-theme="dark"] .bill .money-line strong,
+:root[data-theme="dark"] .bill .payment,
+:root[data-theme="dark"] .bill .demo-warning,
+:root[data-theme="dark"] .bill p {
+  color: #fff3dc;
+}
+:root[data-theme="dark"] .bill .totals .grand,
+:root[data-theme="dark"] .bill .totals .grand strong,
+:root[data-theme="dark"] .bill .totals .grand bdi,
+:root[data-theme="dark"] .quote-bar bdi {
+  color: #ffd06b;
+}
+:root[data-theme="dark"] .quote-bar p,
+:root[data-theme="dark"] .bag-foot .money-line strong,
+:root[data-theme="dark"] .bag-foot .money-line bdi {
+  color: #fff3dc;
+}
+:root[data-theme="dark"] .empty-cart-emblem {
+  color: #ffd06b;
+  border-color: rgba(255, 208, 107, 0.38);
+}

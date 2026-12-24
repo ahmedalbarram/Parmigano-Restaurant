@@ -1,0 +1,376 @@
+import Link from "next/link";
+import { Hero } from "@/components/Hero";
+import { Kitchen } from "@/components/Kitchen";
+import { Reveal } from "@/components/Reveal";
+import { PosterBand } from "@/components/PosterBand";
+import { FoodMosaic } from "@/components/FoodMosaic";
+import { CheesePull } from "@/components/CheesePull";
+import { SliceWheel } from "@/components/SliceWheel";
+import { PartyCalculator } from "@/components/PartyCalculator";
+import { BoxUnbox } from "@/components/BoxUnbox";
+import { VideoReel } from "@/components/VideoReel";
+import { SocialHub } from "@/components/SocialHub";
+import { ReviewsShowcase } from "@/components/ReviewsShowcase";
+import { WoodOven3D } from "@/components/WoodOven3D";
+import { KafrAbdoMapDelivery } from "@/components/KafrAbdoMapDelivery";
+import "../cheese-pull.css";
+import { Arrow, Rays, Pin } from "@/components/Graphics";
+import { signatures, settings, catalog } from "@/lib/catalog";
+import { copy, readLocale, type PageProps } from "@/lib/locale";
+import {
+  fetchMediaAssetsFromDb,
+  fetchOpeningHoursFromDb,
+  fetchRestaurantFromDb,
+  fetchReviewsFromDb,
+} from "@/lib/supabase-repo";
+import ar from "@/messages/ar.json";
+import en from "@/messages/en.json";
+
+export const revalidate = 60;
+
+export default async function Home({ params }: PageProps) {
+  const locale = await readLocale(params);
+  const { t, root, price } = copy(locale);
+  const dict = locale === "ar" ? ar : en;
+  const [{ videos, photos }, { data: dbRestaurant }, { hours: hoursList }, { reviews }] =
+    await Promise.all([
+      fetchMediaAssetsFromDb(),
+      fetchRestaurantFromDb(),
+      fetchOpeningHoursFromDb(),
+      fetchReviewsFromDb(8),
+    ]);
+  const liveHours = hoursList[0];
+  const delivery = dbRestaurant.deliverySettings;
+  const zoneAPiastres = delivery ? delivery.zoneAFeeEgp * 100 : settings.zones.zoneA;
+  const zoneBPiastres = delivery ? delivery.zoneBFeeEgp * 100 : settings.zones.zoneB;
+  const wheelSlices = catalog.slices.map((s) => ({
+    id: s.id,
+    label: t(`items.${s.id}.name`),
+    price: s.prices[0],
+    image: `/images/menu-${s.id}-320.webp`,
+    size: null,
+  }));
+  const wheelPizzas = catalog.pizza.slice(0, 8).map((p) => ({
+    id: p.id,
+    label: t(`items.${p.id}.name`),
+    price: p.prices[1],
+    image: `/images/menu-${p.id}-320.webp`,
+    size: 32 as const,
+  }));
+  const wheelDrinks = catalog.drinks.slice(0, 8).map((d) => ({
+    id: d.id,
+    label: t(`items.${d.id}.name`),
+    price: d.prices[0],
+    image: `/images/menu-${d.id}-320.webp`,
+    size: null,
+  }));
+  const partyPizzas = catalog.pizza.map((p) => ({
+    id: p.id,
+    label: t(`items.${p.id}.name`),
+    price32: p.prices[1],
+    image: `/images/menu-${p.id}-320.webp`,
+  }));
+  const tickerItems = [
+    t("eyebrow"),
+    t("fresh"),
+    t("pickup"),
+    t("brand"),
+    t("eyebrow"),
+    t("fresh"),
+    t("pickup"),
+    t("brand"),
+  ];
+  const mosaicHrefs = [
+    root + "/about",
+    root + "/about",
+    root + "/about",
+    root + "/menu",
+    root + "/menu",
+    root + "/about",
+    root + "/contact",
+    root + "/reservations",
+  ];
+  const mosaicTiles = photos.slice(0, 8).map((photo, idx) => ({
+    id: photo.id,
+    src: photo.src,
+    label: locale === "ar" ? photo.titleAr : photo.titleEn,
+    alt: locale === "ar" ? photo.titleAr : photo.titleEn,
+    href: mosaicHrefs[idx] ?? root + "/about",
+    ...(idx === 0 ? { featured: true } : {}),
+  }));
+  const sheetGroups = [
+    { key: "pizza" as const, items: catalog.pizza.slice(0, 6) },
+    {
+      key: "sides" as const,
+      items: [
+        ...catalog.sides.slice(0, 4),
+        ...catalog.drinks.slice(0, 3),
+        ...catalog.desserts.slice(0, 3),
+      ],
+    },
+  ];
+  return (
+    <main id="main">
+      <Hero locale={locale} />
+
+      <div className="checker-band" aria-hidden="true" />
+
+      <VideoReel locale={locale} videos={videos} />
+
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker-track">
+          {[...tickerItems, ...tickerItems].map((label, i) => (
+            <span className="ticker-item" key={i}>
+              <span className="ticker-star">✦</span>
+              {label}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <PosterBand
+        leftWord={locale === "ar" ? "نار الحطب" : "WOOD"}
+        rightWord={locale === "ar" ? "طازجة" : "FIRED"}
+        alt={t("heroAlt")}
+      />
+
+      <section className="wrap builder-promo-wrap">
+        <Reveal>
+          <div className="builder-promo-card">
+            <div className="builder-promo-copy">
+              <span className="builder-promo-eyebrow">
+                {t("builder.promoEyebrow")}
+              </span>
+              <h2>{t("builder.promoTitle")}</h2>
+              <p>{t("builder.promoBody")}</p>
+              <Link className="cta" href={root + "/build"}>
+                {t("builder.promoCta")} <Arrow />
+              </Link>
+            </div>
+            <div className="builder-promo-visual" aria-hidden="true">
+              {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized transparent WebP */}
+              <img
+                src="/images/menu-margherita-640.webp"
+                width="320"
+                height="256"
+                loading="lazy"
+                alt=""
+              />
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      <section className="wrap fresh fresh-editorial">
+        <Reveal>
+          <div className="section-head">
+            <h2>
+              {t("fresh")}
+              <Rays />
+            </h2>
+            <Link className="full" href={root + "/menu"}>
+              {t("all")}
+              <Arrow />
+            </Link>
+          </div>
+        </Reveal>
+        <ul className="signatures bento-signatures">
+          {signatures.map(({ id, prices }, index) => (
+            <li key={id} data-featured={index === 0 ? "true" : undefined}>
+              <Reveal delay={index * 0.08} className="bento-reveal">
+                <Link
+                  className="dish"
+                  href={root + "/menu/" + id}
+                  scroll={false}
+                  data-product={id}
+                  data-tone={index === 1 ? "butter" : "cream"}
+                >
+                  <span className="dish-index" aria-hidden="true" dir="ltr">
+                    0{index + 1}
+                  </span>
+                  <div className="dish-media">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized transparent WebP */}
+                    <img
+                      src={`/images/menu-${id}-640.webp`}
+                      srcSet={`/images/menu-${id}-320.webp 320w, /images/menu-${id}-640.webp 640w`}
+                      sizes={
+                        index === 0
+                          ? "(max-width:759px) 46vw, 520px"
+                          : "(max-width:759px) 40vw, 400px"
+                      }
+                      width="640"
+                      height="512"
+                      loading="lazy"
+                      alt={t(`items.${id}.alt`)}
+                    />
+                  </div>
+                  <div className="dish-body">
+                    <h3>{t(`items.${id}.name`)}</h3>
+                    <p>{t(`items.${id}.ingredients`)}</p>
+                    <div className="price-row">
+                      <strong>
+                        {t("from")} <bdi>{price(prices[0])}</bdi>
+                      </strong>
+                      <span>
+                        {t("sizes")} <Arrow />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <CheesePull locale={locale} names={{
+        cheese: t("items.cheese.name"),
+        pepperoni: t("items.pepperoni.name"),
+        margherita: t("items.margherita.name"),
+        bbq: t("items.bbq.name"),
+      }} />
+
+      <FoodMosaic
+        tiles={mosaicTiles}
+        eyebrow={t("eyebrow")}
+        title={locale === "ar" ? "لقطات من المطبخ" : "Straight from the oven"}
+      />
+
+      <section className="wrap bistro-sheet">
+        <Reveal>
+          <div className="bistro-sheet-card">
+            <div className="bistro-sheet-head">
+              <div>
+                <span className="bistro-eyebrow">{t("catalog")}</span>
+                <h2>{t("menu")}</h2>
+              </div>
+              <Link className="cta" href={root + "/menu"}>
+                {t("all")} <Arrow />
+              </Link>
+            </div>
+            <div className="bistro-columns">
+              {sheetGroups.map((col) => (
+                <div key={col.key} className="bistro-col">
+                  <h3>{t(col.key)}</h3>
+                  <ul>
+                    {col.items.map((item) => (
+                      <li key={item.id}>
+                        <Link href={root + "/menu/" + item.id} scroll={false}>
+                          <div>
+                            <strong>{t(`items.${item.id}.name`)}</strong>
+                            <span>{t(`items.${item.id}.ingredients`)}</span>
+                          </div>
+                          <bdi>{price(item.prices[0])}</bdi>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      <div className="checker-band checker-band-basil" aria-hidden="true" />
+
+      <SliceWheel
+        slices={wheelSlices}
+        pizzas={wheelPizzas}
+        drinks={wheelDrinks}
+        labels={dict.interactive.wheel}
+      />
+
+      <PartyCalculator
+        labels={dict.interactive.party}
+        pizzas={partyPizzas}
+        sliceItem={{
+          id: catalog.slices[1].id,
+          label: t(`items.${catalog.slices[1].id}.name`),
+          price: catalog.slices[1].prices[0],
+          image: `/images/menu-${catalog.slices[1].id}-320.webp`,
+        }}
+        drinkItems={{
+          cola: {
+            id: catalog.drinks[1].id,
+            label: t(`items.${catalog.drinks[1].id}.name`),
+            price: catalog.drinks[1].prices[0],
+            image: `/images/menu-${catalog.drinks[1].id}-320.webp`,
+          },
+          lemonade: {
+            id: catalog.drinks[0].id,
+            label: t(`items.${catalog.drinks[0].id}.name`),
+            price: catalog.drinks[0].prices[0],
+            image: `/images/menu-${catalog.drinks[0].id}-320.webp`,
+          },
+        }}
+      />
+
+      <Kitchen
+        title={t("storyTitle")}
+        href={root + "/menu"}
+        menu={t("cta")}
+        shots={(["dough", "sauce", "toppings", "fire", "finish"] as const).map(
+          (id) => ({
+            id,
+            title: t(`steps.${id}.title`),
+            text: t(`steps.${id}.text`),
+            alt: t(`steps.${id}.alt`),
+          }),
+        )}
+      />
+
+      <BoxUnbox labels={dict.interactive.unbox} />
+
+      <WoodOven3D locale={locale} />
+
+      <section id="branch" className="wrap fulfillment fulfillment-bento">
+        <Reveal className="branch-card">
+          <h2>{t("receive")}</h2>
+          <p className="branch-meta flex items-center gap-2">
+            <Pin />
+            {dbRestaurant.location?.address || t("location")}
+          </p>
+          <p className="branch-hours">
+            {liveHours
+              ? locale === "ar"
+                ? liveHours.reportedLabelAr
+                : liveHours.reportedLabelEn
+              : t("hours", { start: settings.opens, end: settings.closes })}
+          </p>
+          <div className="branch-tiles">
+            <div className="branch-tile">
+              <h3>{t("pickupTitle")}</h3>
+              <p>{t("pickup")}</p>
+            </div>
+            <div className="branch-tile">
+              <h3>{t("deliveryTitle")}</h3>
+              <p>
+                {t("exampleZones")} ·{" "}
+                {delivery
+                  ? locale === "ar"
+                    ? delivery.zoneALabelAr
+                    : delivery.zoneALabelEn
+                  : t("zoneA")}{" "}
+                <bdi>{price(zoneAPiastres)}</bdi> ·{" "}
+                {delivery
+                  ? locale === "ar"
+                    ? delivery.zoneBLabelAr
+                    : delivery.zoneBLabelEn
+                  : t("zoneB")}{" "}
+                <bdi>{price(zoneBPiastres)}</bdi>
+              </p>
+            </div>
+          </div>
+        </Reveal>
+        <Reveal delay={0.1} className="branch-art-frame">
+          <KafrAbdoMapDelivery locale={locale} />
+        </Reveal>
+      </section>
+
+      <ReviewsShowcase locale={locale} reviews={reviews} />
+
+      <SocialHub locale={locale} />
+    </main>
+  );
+}

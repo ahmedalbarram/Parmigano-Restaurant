@@ -1,0 +1,10 @@
+[
+  { "id": "heylink", "label": "HeyLink Brand Hub", "url": "https://heylink.me/Parmejano/", "type": "official_hub", "verificationStatus": "published_reference", "referenceDate": "2026-10-10" },
+  { "id": "talabat", "label": "Talabat Brand Page", "url": "https://www.talabat.com/egypt/parmejano", "type": "delivery_platform", "verificationStatus": "published_reference", "referenceDate": "2026-10-10" },
+  { "id": "talabat-en", "label": "Talabat Kafr Abdo Menu (EN)", "url": "https://www.talabat.com/egypt/restaurant/774374/parmejano-kafr-abdo?aid=8315", "type": "delivery_menu", "verificationStatus": "published_reference", "referenceDate": "2026-10-10" },
+  { "id": "talabat-ar", "label": "Talabat Kafr Abdo Menu (AR)", "url": "https://www.talabat.com/ar/egypt/restaurant/774374/parmejano-kafr-abdo?aid=8315", "type": "delivery_menu", "verificationStatus": "published_reference", "referenceDate": "2026-10-10" },
+  { "id": "google-maps", "label": "Google Maps Search", "url": "https://www.google.com/maps/search/?api=1&query=Parmejano+Kafr+Abdo+Alexandria", "type": "location", "verificationStatus": "published_reference", "referenceDate": "2026-10-10" },
+  { "id": "menu-pdf", "label": "Menu PDF Reference", "url": "https://drive.google.com/file/d/19XmeFKATGFzOPLv5p2Xwu9JEuNNwiJ0R/view?usp=sharing", "type": "menu_pdf", "verificationStatus": "published_reference", "referenceDate": "2026-10-10" },
+  { "id": "restaurant-guru", "label": "Restaurant Guru Directory", "url": "https://restaurantguru.com/Parmejano-Egypt", "type": "directory", "verificationStatus": "published_reference", "referenceDate": "2026-10-10" },
+  { "id": "nearbygpt", "label": "NearbyGPT Pricing Reference", "url": "https://nearbygpt.app/kafr-abdo/parmejano", "type": "pricing_reference", "verificationStatus": "published_reference", "referenceDate": "2026-10-10" }
+]

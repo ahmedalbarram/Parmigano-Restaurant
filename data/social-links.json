@@ -1,0 +1,10 @@
+{
+  "instagram": { "url": null, "verificationStatus": "unverified", "visible": false },
+  "facebook": { "url": null, "verificationStatus": "unverified", "visible": false },
+  "tiktok": { "url": null, "verificationStatus": "unverified", "visible": false },
+  "whatsapp": { "url": null, "verificationStatus": "unverified", "visible": false },
+  "email": { "url": null, "verificationStatus": "unverified", "visible": false },
+  "heylink": { "url": "https://heylink.me/Parmejano/", "verificationStatus": "published_reference", "visible": true },
+  "talabat": { "url": "https://www.talabat.com/egypt/parmejano", "verificationStatus": "published_reference", "visible": true },
+  "googleMaps": { "url": "https://www.google.com/maps/search/?api=1&query=Parmejano+Kafr+Abdo+Alexandria", "verificationStatus": "published_reference", "visible": true }
+}

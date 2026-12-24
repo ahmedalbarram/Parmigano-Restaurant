@@ -1,0 +1,15 @@
+{
+  "directCheckoutLive": false,
+  "demoMode": true,
+  "livePayments": false,
+  "confirmedReservations": false,
+  "buildYourOwnPizza": true,
+  "offersAndLoyalty": false,
+  "notifications": {
+    "email": false,
+    "sms": false,
+    "whatsapp": false
+  },
+  "showUnverifiedSocialLinks": false,
+  "publishUnverifiedProducts": false
+}

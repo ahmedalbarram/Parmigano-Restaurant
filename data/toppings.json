@@ -1,0 +1,17 @@
+[
+  { "id": "olives", "nameEn": "Olives", "nameAr": "زيتون", "pricePiastres": 2500, "compatibleCategories": ["classic-vegetarian", "meat-chicken", "seafood"], "verificationStatus": "published_reference" },
+  { "id": "jalapeno", "nameEn": "Jalapeno", "nameAr": "هالبينو", "pricePiastres": 3000, "compatibleCategories": ["classic-vegetarian", "meat-chicken", "seafood"], "verificationStatus": "published_reference" },
+  { "id": "mozzarella", "nameEn": "Mozzarella", "nameAr": "موتزاريلا", "pricePiastres": 4000, "compatibleCategories": ["classic-vegetarian", "meat-chicken", "seafood"], "verificationStatus": "published_reference" },
+  { "id": "mushroom", "nameEn": "Mushroom", "nameAr": "مشروم", "pricePiastres": 5000, "compatibleCategories": ["classic-vegetarian", "meat-chicken"], "verificationStatus": "published_reference" },
+  { "id": "chicken", "nameEn": "Chicken", "nameAr": "فراخ", "pricePiastres": 5000, "compatibleCategories": ["classic-vegetarian", "meat-chicken"], "verificationStatus": "published_reference" },
+  { "id": "salami", "nameEn": "Salami", "nameAr": "سلامي", "pricePiastres": 5000, "compatibleCategories": ["classic-vegetarian", "meat-chicken"], "verificationStatus": "published_reference" },
+  { "id": "sausage", "nameEn": "Sausage", "nameAr": "سجق", "pricePiastres": 5000, "compatibleCategories": ["classic-vegetarian", "meat-chicken"], "verificationStatus": "published_reference" },
+  { "id": "pastrami", "nameEn": "Pastrami", "nameAr": "بسطرمة", "pricePiastres": 5000, "compatibleCategories": ["classic-vegetarian", "meat-chicken"], "verificationStatus": "published_reference" },
+  { "id": "hazelnut", "nameEn": "Hazelnut", "nameAr": "بندق", "pricePiastres": 5000, "compatibleCategories": ["sweet-pizza"], "verificationStatus": "published_reference" },
+  { "id": "pesto", "nameEn": "Pesto", "nameAr": "بيستو", "pricePiastres": 6000, "compatibleCategories": ["classic-vegetarian", "meat-chicken", "seafood"], "verificationStatus": "published_reference" },
+  { "id": "nutella", "nameEn": "Nutella", "nameAr": "نوتيلا", "pricePiastres": 7000, "compatibleCategories": ["sweet-pizza"], "verificationStatus": "published_reference" },
+  { "id": "shrimp", "nameEn": "Shrimp", "nameAr": "جمبري", "pricePiastres": 10000, "compatibleCategories": ["seafood"], "verificationStatus": "published_reference" },
+  { "id": "anchovies", "nameEn": "Anchovies", "nameAr": "أنشوجة", "pricePiastres": 10000, "compatibleCategories": ["classic-vegetarian", "seafood"], "verificationStatus": "published_reference" },
+  { "id": "truffle", "nameEn": "Truffle", "nameAr": "ترافل", "pricePiastres": 12000, "compatibleCategories": ["classic-vegetarian", "meat-chicken"], "verificationStatus": "published_reference" },
+  { "id": "pistachio", "nameEn": "Pistachio", "nameAr": "فستق", "pricePiastres": 12000, "compatibleCategories": ["sweet-pizza"], "verificationStatus": "published_reference" }
+]
