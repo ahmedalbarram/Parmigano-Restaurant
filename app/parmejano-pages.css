@@ -3263,3 +3263,32 @@ html, body {
     font-size: 0.8rem;
   }
 }
+
+/* ── SliceWheel Mobile Order: Result & Spin Button ABOVE the Wheel ── */
+@media (max-width: 860px) {
+  .wheel-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .wheel-panel {
+    order: -1;
+    width: 100%;
+  }
+  .wheel-stage {
+    order: 2;
+    width: 100%;
+  }
+  .wheel-mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    width: 100%;
+    border-radius: 20px;
+  }
+  .wheel-mode-btn {
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+  }
+}

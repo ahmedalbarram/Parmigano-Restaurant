@@ -296,7 +296,7 @@ export function SliceWheel({
               </div>
             ))}
             <div className="wheel-hub" aria-hidden="true">
-              <span>FORN</span>
+              <span>PMJ</span>
             </div>
           </div>
 
