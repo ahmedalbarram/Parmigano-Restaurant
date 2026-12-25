@@ -59,9 +59,9 @@ export function BoxUnbox({ labels }: { labels: Labels }) {
   const railScale = useTransform(p, [0, 1], [0, 1]);
 
   const hotspots = [
-    { id: 1, title: labels.badge1Title, text: labels.badge1Text, top: "24%", start: "66%" },
-    { id: 2, title: labels.badge2Title, text: labels.badge2Text, top: "54%", start: "22%" },
-    { id: 3, title: labels.badge3Title, text: labels.badge3Text, top: "74%", start: "72%" },
+    { id: 1, title: labels.badge1Title, text: labels.badge1Text, top: "18%", start: "18%" },
+    { id: 2, title: labels.badge2Title, text: labels.badge2Text, top: "50%", start: "84%" },
+    { id: 3, title: labels.badge3Title, text: labels.badge3Text, top: "82%", start: "18%" },
   ];
 
   function onPointerDown(e: React.PointerEvent<HTMLDivElement>) {

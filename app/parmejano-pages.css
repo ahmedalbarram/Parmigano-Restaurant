@@ -3292,3 +3292,74 @@ html, body {
     width: 100%;
   }
 }
+
+/* ── BoxUnbox Mobile Layout Polish (Desktop untouched) ── */
+@media (max-width: 860px) {
+  .unbox-scroll-stage {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .unbox-sticky {
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding-block: 2.6rem 3rem !important;
+  }
+  .unbox-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+  }
+  .unbox-copy {
+    display: contents;
+  }
+  .unbox-copy > .ix-eyebrow {
+    order: 1;
+  }
+  .unbox-copy > #unbox-title {
+    order: 2;
+    font-size: clamp(1.7rem, 7vw, 2.25rem);
+    margin: 0;
+  }
+  .unbox-copy > .ix-sub {
+    order: 3;
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+  .unbox-copy > .unbox-rail {
+    display: none;
+  }
+  .unbox-stage {
+    order: 4;
+    width: 100%;
+    padding-block: 2.2rem 1rem !important;
+    margin-block: 0.4rem;
+  }
+  .unbox-stage .box-3d {
+    max-width: min(100%, 285px) !important;
+    margin-inline: auto;
+  }
+  .unbox-scroll-cue {
+    display: none !important;
+  }
+  .unbox-features {
+    order: 5;
+    display: grid !important;
+    gap: 0.7rem !important;
+    margin: 0 !important;
+    width: 100%;
+  }
+  .unbox-features li {
+    opacity: 1 !important;
+    transform: none !important;
+    padding: 0.9rem 1rem !important;
+  }
+  html[data-theme="dark"] .unbox-features strong {
+    color: #fff3dc !important;
+  }
+  html[data-theme="dark"] .unbox-features p {
+    color: rgba(255, 243, 220, 0.82) !important;
+  }
+}
