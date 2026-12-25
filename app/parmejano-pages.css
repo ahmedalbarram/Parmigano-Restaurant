@@ -3006,3 +3006,260 @@ html[data-theme="dark"] .mosaic-link:hover .mosaic-chip {
   background: #ffd06b;
   color: #241a16;
 }
+
+/* ==========================================================================
+   Mobile Layout & 3D Touch Polish (PC / Desktop untouched)
+   ========================================================================== */
+html, body {
+  overflow-x: clip;
+}
+
+@media (max-width: 768px) {
+  /* Allow smooth vertical scrolling over 3D canvases while keeping horizontal drag spin */
+  .wo3d-canvas,
+  .p3d-canvas,
+  .unbox-stage--interactive {
+    touch-action: pan-y;
+  }
+
+  /* 3D Wood Oven sizing on tablets/phones */
+  .wo3d-section {
+    padding-block: clamp(2.4rem, 7vw, 3.4rem);
+  }
+  .wo3d-copy {
+    gap: 0.75rem;
+  }
+  .wo3d-canvas {
+    height: clamp(240px, 68vw, 340px);
+  }
+  .wo3d-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+    width: 100%;
+  }
+  .wo3d-stats > div {
+    padding: 0.65rem 0.5rem;
+    text-align: center;
+  }
+  .wo3d-stats strong {
+    font-size: 1.15rem;
+  }
+  .wo3d-stats span {
+    font-size: 0.72rem;
+  }
+
+  /* 3D Pizza Preview (/build) */
+  .p3d-mode-bar {
+    display: flex;
+    width: 100%;
+    max-width: 320px;
+    margin-inline: auto;
+  }
+  .p3d-mode-btn {
+    flex: 1;
+    text-align: center;
+    font-size: 0.8rem;
+    padding-inline: 0.6rem;
+  }
+  .p3d-wrap {
+    max-width: min(100%, 340px);
+    border-radius: 24px;
+  }
+  .p3d-hint,
+  .wo3d-hint {
+    font-size: 0.7rem;
+    padding: 0.24rem 0.72rem;
+  }
+
+  /* FoodMosaic clean 2-col mobile grid */
+  .mosaic-section {
+    padding-block: clamp(2.4rem, 7vw, 3.4rem);
+  }
+  .mosaic-grid {
+    width: calc(100% - 24px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: clamp(142px, 38vw, 185px);
+    gap: 10px;
+  }
+  .mosaic-cell[data-featured="true"] {
+    grid-column: 1 / -1;
+    grid-row: span 1;
+    height: clamp(200px, 54vw, 260px);
+  }
+  .mosaic-cell {
+    border-radius: 18px;
+  }
+  .mosaic-chip {
+    bottom: 8px;
+    inset-inline-start: 8px;
+    padding: 4px 10px;
+    font-size: 0.74rem;
+    gap: 5px;
+    max-width: calc(100% - 16px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 640px) {
+  /* BoxUnbox 3D hotspots stay strictly inside narrow phone viewport */
+  .unbox-popover {
+    position: fixed;
+    left: 50%;
+    right: auto;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    translate: -50% 0;
+    width: min(320px, calc(100vw - 32px));
+    z-index: 60;
+    font-size: 0.84rem;
+    padding: 0.85rem 1rem;
+  }
+  .unbox-spot {
+    width: 30px;
+    height: 30px;
+    font-size: 0.68rem;
+  }
+
+  /* Bistro 3-column menu board spacing */
+  .bistro-sheet-card--pro {
+    padding: 1.15rem 0.95rem;
+    border-radius: 22px;
+  }
+  .bistro-sheet-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  .bistro-sheet-actions {
+    width: 100%;
+  }
+  .bistro-sheet-actions .cta,
+  .bistro-sheet-actions .bistro-ghost-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: 1rem;
+    font-size: 0.88rem;
+  }
+  .bistro-col--pro {
+    padding: 0.85rem 0.7rem;
+    border-radius: 18px;
+  }
+  .bistro-item-link {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    gap: 0.55rem;
+    padding: 0.45rem 0.35rem;
+  }
+  .bistro-item-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+  .bistro-item-copy strong {
+    font-size: 0.86rem;
+  }
+  .bistro-item-price {
+    font-size: 0.76rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  /* Reviews & SocialHub spacing */
+  .rv-section,
+  .soc-section {
+    padding-block: 2.5rem;
+  }
+  .rv-score-pill {
+    width: 100%;
+    justify-content: center;
+  }
+  .rv-card,
+  .soc-card {
+    padding: 1.1rem;
+    border-radius: 20px;
+  }
+
+  /* Kafr Abdo Map compact header on small phones */
+  .kamap-wrap {
+    padding: 0.75rem;
+    border-radius: 20px;
+  }
+  .kamap-head,
+  .kamap-foot {
+    font-size: 0.76rem;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .kamap-pin-label {
+    font-size: 13px;
+  }
+
+  /* CheesePull meter tidy on narrow phones */
+  .pull-meter {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.72rem;
+    gap: 0.45rem;
+  }
+  .pull-meter-track {
+    width: 68px;
+  }
+
+  /* Footer Move to Top wraps neatly without crowding */
+  .footer-bottom-end {
+    gap: 0.75rem;
+  }
+  .move-top-btn {
+    font-size: 0.82rem;
+    gap: 0.45rem;
+    padding: 0.28rem 0.85rem 0.28rem 0.28rem;
+  }
+  [dir="rtl"] .move-top-btn {
+    padding: 0.28rem 0.28rem 0.28rem 0.85rem;
+  }
+  .move-top-ring {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 440px) {
+  /* Loyalty Card 3D compact fit on narrow phones (320-440px) */
+  .lc3d-card-shell {
+    aspect-ratio: 1.54 / 1;
+  }
+  .lc3d-face {
+    padding: 1rem;
+    border-radius: 20px;
+  }
+  .lc3d-stamps {
+    gap: 0.42rem;
+  }
+  .lc3d-stamp {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+  }
+  .lc3d-name {
+    max-width: 170px;
+    font-size: 0.84rem;
+  }
+  .lc3d-count strong {
+    font-size: 1.25rem;
+  }
+  .lc3d-tier {
+    font-size: 0.64rem;
+    padding: 0.22rem 0.55rem;
+  }
+  .lc3d-stripe {
+    height: 26px;
+    margin-inline: -1rem;
+  }
+  .lc3d-back-body strong {
+    font-size: 1rem;
+  }
+  .lc3d-back-body p {
+    font-size: 0.8rem;
+  }
+}
